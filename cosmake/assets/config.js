@@ -43,10 +43,10 @@ window.LP_CONFIG = {
   },
 
   // 体験版（× 印つき・期限なし）のダウンロード先。空なら「近日公開」
-  trialUrl: "https://drive.google.com/file/d/1T4Ec7ONxnMZmQ3Hv1tUQPFNQaEFtgXAZ/view?usp=sharing",   // 体験版 = 製品版と同じ zip（Drive「CosMake 配布」、1.1.0）
+  trialUrl: "https://drive.google.com/file/d/1NG16Bfr0RqqRa40EinSzpM-AUolDwLEa/view?usp=sharing",   // 体験版 = 製品版と同じ zip（Drive「CosMake 配布」、1.1.0）
 
   // Mac 版の体験版（Mac の配布用ファイルを Drive に置いたら、その共有リンクを入れる。空なら出さない）
-  trialUrlMac: "https://drive.google.com/file/d/1rOIrx_VWDAasrleAMosoXx9b2G8iCHAw/view?usp=sharing",
+  trialUrlMac: "https://drive.google.com/file/d/1vBB8HC7BxMCmDN93rMb60g93MID6kOJa/view?usp=sharing",
 
   // 更新履歴（新しい順。[種類, 内容] を並べる。空なら欄ごと隠れる）
   history: [
