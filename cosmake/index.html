@@ -100,16 +100,13 @@ h3{font-size:18px;line-height:1.5}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;z-index:4}
 .ba:focus-within{outline:2px solid var(--accent);outline-offset:3px}
 .cap{font-size:13px;color:var(--muted);margin:12px 2px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-/* トップの動画の切り替え（1・2） */
-.picks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.picks button{display:flex;align-items:center;gap:12px;padding:8px;border-radius:14px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--muted);font-family:inherit;font-weight:700;font-size:14px;line-height:1.3;text-align:left;cursor:pointer;transition:border-color .2s,color .2s}
-.picks img{width:64px;height:64px;flex:none;border-radius:9px;object-fit:cover;object-position:50% 25%;opacity:.6;transition:opacity .2s}
-.picks button:hover,.picks button[aria-pressed="true"]{color:var(--ink)}
+/* トップの動画の切り替え（モデルさんの写真だけ） */
+.picks{display:flex;justify-content:center;gap:14px;margin-top:16px}
+.picks button{padding:0;width:76px;height:76px;border-radius:16px;border:2px solid var(--line2);background:#000;overflow:hidden;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.picks img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%;opacity:.55;transition:opacity .2s}
 .picks button:hover img,.picks button[aria-pressed="true"] img{opacity:1}
 .picks button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .picks button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@media (max-width:480px){.picks img{width:52px;height:52px}.picks button{gap:10px;font-size:13px;white-space:nowrap}}
-.picks i{font:700 18px/1 var(--disp);color:var(--accent)}
 .hero .ba{aspect-ratio:1/1;box-shadow:0 40px 90px -30px rgba(176,124,255,.45)}
 
 /* points */
@@ -289,20 +286,20 @@ footer nav a:hover{color:var(--ink)}
     </div>
     <div>
       <div class="ba js-ba" data-intro>
-        <img class="before" src="assets/ba/hero-diner-before.jpg" alt="CosMake をかける前">
-        <img class="after" src="assets/ba/hero-diner-after.jpg" alt="CosMake をかけた後（輪郭と肌が整っている）">
+        <img class="before" src="assets/ba/face-hero-before.jpg" alt="CosMake をかける前">
+        <img class="after" src="assets/ba/face-hero-after.jpg" alt="CosMake をかけた後（輪郭と肌が整っている）">
         <!-- 動画: 1 本の動画（左=元・右=補正後）から canvas に描き分ける。再生できないときは上の 2 枚の写真のまま -->
         <canvas class="vid" width="720" height="720" aria-hidden="true"></canvas>
-        <video class="src" src="assets/ba/hero-diner.mp4" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+        <video class="src" src="assets/ba/face.mp4" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
         <span class="bar"></span><span class="knob"></span>
         <span class="tag l">BEFORE</span><span class="tag r">AFTER</span>
         <input type="range" min="0" max="100" value="50" aria-label="補正前と補正後の境目">
       </div>
-      <p class="cap"><span class="js-pick-cap">CosMake Face＋Skin（モデルさんの好みに合わせた設定）</span><span>← 左右にドラッグして比べる →</span></p>
+      <p class="cap"><span>モデルさんの好みに合わせた設定</span><span>← 左右にドラッグして比べる →</span></p>
       <!-- 押すと上の動画が入れ替わる -->
       <div class="picks" role="group" aria-label="見本の切り替え">
-        <button type="button" aria-pressed="true" data-v="assets/ba/hero-diner" data-cap="CosMake Face＋Skin（モデルさんの好みに合わせた設定）"><img src="assets/ba/hero-diner-after.jpg" alt=""><span><i>1</i><br>Face＋Skin</span></button>
-        <button type="button" aria-pressed="false" data-v="assets/ba/face" data-img="assets/ba/face-hero" data-cap="CosMake Face（モデルさんの好みに合わせた設定）"><img src="assets/ba/face-hero-after.jpg" alt=""><span><i>2</i><br>Face</span></button>
+        <button type="button" aria-pressed="true" aria-label="見本 1" data-v="assets/ba/face" data-img="assets/ba/face-hero"><img src="assets/ba/face-hero-after.jpg" alt=""></button>
+        <button type="button" aria-pressed="false" aria-label="見本 2" data-v="assets/ba/hero-diner"><img src="assets/ba/hero-diner-after.jpg" alt=""></button>
       </div>
     </div>
   </div>
@@ -808,14 +805,13 @@ footer nav a:hover{color:var(--ink)}
     ["touchstart", "pointerdown", "scroll"].forEach((t) => addEventListener(t, kick, { passive: true }));
   });
 
-  // ----- トップの動画の切り替え（1・2）-----
+  // ----- トップの動画の切り替え -----
   document.querySelectorAll(".picks button").forEach((b) => b.addEventListener("click", () => {
     if (b.getAttribute("aria-pressed") === "true") return;
     const hero = b.closest(".hero"), v = hero.querySelector("video.src"), img = b.dataset.img || b.dataset.v;
     hero.querySelectorAll(".picks button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     hero.querySelector("img.before").src = img + "-before.jpg";
     hero.querySelector("img.after").src = img + "-after.jpg";
-    hero.querySelector(".js-pick-cap").textContent = b.dataset.cap;
     hero.querySelector("canvas.vid").classList.remove("on");   // 次の動画が描けるまでは写真を見せる
     v.src = b.dataset.v + ".mp4"; v.load(); v.play().catch(() => {});
   }));
