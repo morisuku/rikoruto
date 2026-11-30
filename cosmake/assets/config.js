@@ -28,11 +28,11 @@ window.LP_CONFIG = {
   sale: {
     price: { face: 7800, skin: 7800, set: 11800 },
     start: "2026-11-27T00:00:00+09:00",
-    end: "2026-12-01T23:59:59+09:00",
-    periodText: "11月27日（金）〜12月1日（火）23:59",
-    endText: "12月1日（火）23:59",
-    afterText: "12月2日（水）",
-    promo: { face: "CMLAUNCH", skin: "CMLAUNCH", set: "CMLAUNCHSET" }, // Stripe の本番に 11/19 作成（12/1 23:59 で切れる）。空ならリンクにコードを付けない
+    end: "2026-12-04T23:59:59+09:00",
+    periodText: "11月27日（金）〜12月4日（金）23:59",
+    endText: "12月4日（金）23:59",
+    afterText: "12月5日（土）",
+    promo: { face: "CMMAC", skin: "CMMAC", set: "CMMACSET" }, // 11/30 作成（12/4 23:59 で切れる）。前のコード CMLAUNCH・CMLAUNCHSET は 12/1 23:59 まで。空ならリンクにコードを付けない
   },
 
   // Stripe の Payment Link（本番）
@@ -43,7 +43,29 @@ window.LP_CONFIG = {
   },
 
   // 体験版（× 印つき・期限なし）のダウンロード先。空なら「近日公開」
-  trialUrl: "https://drive.google.com/file/d/1eJX1aWyt5FwUjocjNFaWaCcaFC40PToq/view?usp=sharing",   // 体験版 = 製品版と同じ zip（Drive「CosMake 配布」、11/24 最新版）
+  trialUrl: "https://drive.google.com/file/d/1T4Ec7ONxnMZmQ3Hv1tUQPFNQaEFtgXAZ/view?usp=sharing",   // 体験版 = 製品版と同じ zip（Drive「CosMake 配布」、1.1.0）
+
+  // Mac 版の体験版（Mac の配布用ファイルを Drive に置いたら、その共有リンクを入れる。空なら出さない）
+  trialUrlMac: "https://drive.google.com/file/d/1rOIrx_VWDAasrleAMosoXx9b2G8iCHAw/view?usp=sharing",
+
+  // 更新履歴（新しい順。[種類, 内容] を並べる。空なら欄ごと隠れる）
+  history: [
+    { version: "1.1.0", date: "2026年11月30日",
+      items: [
+        ["Mac", "Mac 版を追加（macOS 12 以降・Apple シリコン）"],
+        ["Face", "目の大きさ、目の明るさ、白目を白く、充血除去、黒目の明るさを追加。左右を別々に調整でき、かける範囲・位置・ぼかしも変えられます"],
+        ["Face", "加工で髪が動かないようにする「髪を動かさない」を追加（オン・オフ）"],
+        ["Skin", "肌の白さ・肌の明るさ・色温度を、自然になじむように調整"],
+        ["Skin", "歯のホワイトニングを追加"],
+        ["修正", "DaVinci Resolve で、ライセンスの登録後に × 印が残りにくいようにしました"],
+      ],
+      note: "目の明るさなど・髪・歯の新しい項目を使うときは、前に［解析］したクリップをもう一度［解析］してください。" },
+    { version: "1.0.0", date: "2026年11月27日",
+      items: [
+        ["", "発売（Windows 版）"],
+        ["修正", "シミ消しを強くしたときに出ることがあった、黒い点とちらつきを直しました"],
+      ] },
+  ],
 
   // サポート・SNS（空ならリンクを出さない）
   contactEmail: "info@rikoruto.jp",
