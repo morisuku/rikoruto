@@ -43,13 +43,21 @@ window.LP_CONFIG = {
   },
 
   // 体験版（× 印つき・期限なし）のダウンロード先。空なら「近日公開」
-  trialUrl: "https://drive.google.com/file/d/1NG16Bfr0RqqRa40EinSzpM-AUolDwLEa/view?usp=sharing",   // 体験版 = 製品版と同じ zip（Drive「CosMake 配布」、1.1.0）
+  trialUrl: "https://drive.google.com/file/d/1jJQcfQntWa_rrycW3m2siVjnRPJykgxM/view?usp=sharing",   // 体験版 = 製品版と同じ zip（Drive「CosMake 配布」、1.1.1）
 
   // Mac 版の体験版（Mac の配布用ファイルを Drive に置いたら、その共有リンクを入れる。空なら出さない）
-  trialUrlMac: "https://drive.google.com/file/d/1vBB8HC7BxMCmDN93rMb60g93MID6kOJa/view?usp=sharing",
+  trialUrlMac: "https://drive.google.com/file/d/141eYnKW_Kt4EXA1_iBK-O-UWeaS7Zety/view?usp=sharing",   // 1.1.1
 
   // 更新履歴（新しい順。[種類, 内容] を並べる。空なら欄ごと隠れる）
   history: [
+    { version: "1.1.1", date: "2026年12月3日",
+      items: [
+        ["Mac", "GPU（Metal）で計算するようになり、書き出しが速くなりました（当方の Mac で Face＋Skin が約3倍）"],
+        ["修正", "Mac で、Face の目の項目と Skin を一緒に使うと、アプリが終了することがある不具合を直しました"],
+        ["修正", "Premiere で「左右をリンク」がオンのとき、右側の項目が最初から灰色で表示されるようにしました"],
+        ["Match", "Mac で、エフェクトの［Match］から CosMake Match を自動で見つけるようにしました"],
+        ["Match", "肌の加工がほとんどない写真では、Skin の値が入らないようにしました"],
+      ] },
     { version: "1.1.0", date: "2026年11月30日",
       items: [
         ["Mac", "Mac 版を追加（macOS 12 以降・Apple シリコン）"],
