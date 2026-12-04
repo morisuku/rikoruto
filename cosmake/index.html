@@ -19,6 +19,28 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@500;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
 <script src="assets/config.js"></script>
+<script src="assets/i18n-en.js"></script>
+<script>
+// ----- 言語（2026-12-04）-----
+// ?lang=en / ?lang=ja ＞ 前に選んだ言語 ＞ ブラウザの言語（日本語なら日本語、それ以外は英語）。
+// 検索エンジンのロボットには日本語を見せる（英語で登録されないように）。
+// 英語のときは、訳し終わるまでページを隠す（日本語が一瞬見えないように。3 秒で必ず出す）
+(function () {
+  var q = new URLSearchParams(location.search).get("lang"), s = null, l;
+  try { s = localStorage.getItem("cosmake_lang"); } catch (e) {}
+  if (q === "en" || q === "ja") { l = q; try { localStorage.setItem("cosmake_lang", q); } catch (e) {} }
+  else if (s === "en" || s === "ja") l = s;
+  else if (/bot|crawl|spider|slurp|lighthouse|inspectiontool/i.test(navigator.userAgent)) l = "ja";
+  else l = /^ja\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "ja") ? "ja" : "en";
+  if (!window.LP_EN) l = "ja";
+  window.LP_LANG = l;
+  document.documentElement.lang = l;
+  if (l === "en") {
+    document.documentElement.classList.add("i18n-wait");
+    setTimeout(function () { document.documentElement.classList.remove("i18n-wait"); }, 3000);
+  }
+})();
+</script>
 <style>
 :root{
   color-scheme:dark;
@@ -66,6 +88,16 @@ h3{font-size:18px;line-height:1.5}
 .nav-links a{color:var(--sub);text-decoration:none;font-size:14px}
 .nav-links a:hover{color:var(--ink)}
 @media (max-width:820px){.nav-links{display:none}.nav .btn{margin-left:auto}}
+/* 言語の切り替え（2026-12-04） */
+.lang{display:flex;gap:2px;padding:3px;border:1px solid var(--line2);border-radius:999px;flex:none}
+.lang a{font:600 12px/1 "Noto Sans JP",sans-serif;letter-spacing:.04em;color:var(--muted);text-decoration:none;padding:6px 9px;border-radius:999px;white-space:nowrap}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current="true"]{background:rgba(255,255,255,.13);color:var(--ink)}
+@media (max-width:820px){.nav .wrap{gap:10px}}
+/* スマホでは上の「価格を見る」を隠して、言語の切り替えが入るようにする（トップにも同じボタンがある） */
+@media (max-width:440px){.nav .js-nav-buy{display:none}.lang{margin-left:auto}}
+html.i18n-wait body{visibility:hidden}
+html[lang="en"] .only-ja,html[lang="ja"] .only-en{display:none!important}
 
 /* hero */
 .hero{padding:72px 0 88px;position:relative;overflow:hidden}
@@ -261,6 +293,9 @@ footer nav a:hover{color:var(--ink)}
       <a href="#faq">よくある質問</a>
     </nav>
     <a class="btn sm js-nav-buy" href="#price">価格を見る</a>
+    <div class="lang" role="group" aria-label="Language / 言語" data-no-i18n>
+      <a href="?lang=ja" data-lang="ja" lang="ja">日本語</a><a href="?lang=en" data-lang="en" lang="en">EN</a>
+    </div>
   </div>
 </header>
 
@@ -552,7 +587,7 @@ footer nav a:hover{color:var(--ink)}
 <!-- ================= FAQ ================= -->
 <section id="faq">
   <div class="wrap">
-    <div class="sec-head center"><p class="eyebrow">FAQ</p><h2>よくある質問</h2></div>
+    <div class="sec-head center"><p class="eyebrow">FAQ</p><h2 data-en="Frequently asked questions">よくある質問</h2></div>
     <div class="faq">
       <details><summary>Premiere 用と DaVinci Resolve 用は別々に買うのですか？</summary><p>いいえ。どのプランも 1 回の購入で両方のソフトに使えます。インストーラーを 1 回実行すると、両方にエフェクトが入ります。</p></details>
       <details><summary>ほうれい線は消せますか？</summary><p>Face の［ほうれい線］［マリオネットライン］で薄くできます。ほうれい線の上の端、小鼻の横に残る細い影は［小鼻の横の影］で埋められます。顔が大きく写っているほど、よく消えます。フル HD の画面で顔の幅が 150 ピクセルより小さいような引きの画では、消えきらずに薄くなる程度です。</p></details>
@@ -568,6 +603,9 @@ footer nav a:hover{color:var(--ink)}
       <details><summary>アップデートはどうやって受け取りますか？</summary><p>購入時のメールにあるダウンロードリンクに、新しい版を置きます。無料でアップデートでき、ライセンスキーはそのまま使えます。目の明るさ・髪・歯の項目など、新しく増えたものを使うときは、前に［解析］したクリップをもう一度［解析］してください。</p></details>
       <details><summary>返金はできますか？</summary><p>デジタル商品のため、購入後の返金は原則お受けしていません。体験版ですべての機能を試せるので、お使いの PC と素材で動くことを確かめてからご購入ください。</p></details>
       <details><summary>領収書はもらえますか？</summary><p>決済後、Stripe から購入時のメールアドレスに領収書が届きます。</p></details>
+      <!-- 英語のときだけ出す質問 -->
+      <details class="only-en"><summary>Is the plugin in English?</summary><p>The effect controls are currently in Japanese. An English version is in preparation. You can try everything with the free trial first.</p></details>
+      <details class="only-en"><summary>Which currency will I pay in?</summary><p>Prices are in Japanese yen (JPY). Your card issuer converts the amount to your currency, so the final amount depends on their exchange rate and fees.</p></details>
     </div>
   </div>
 </section>
@@ -576,7 +614,7 @@ footer nav a:hover{color:var(--ink)}
 <!-- 更新履歴。assets/config.js の history に新しい順に書く（空なら隠したまま） -->
 <section id="history" hidden style="padding-top:0;scroll-margin-top:110px">
   <div class="wrap">
-    <div class="sec-head center"><p class="eyebrow">Updates</p><h2>更新履歴</h2></div>
+    <div class="sec-head center"><p class="eyebrow">Updates</p><h2 data-en="Version history">更新履歴</h2></div>
     <div class="history js-history"></div>
   </div>
 </section>
@@ -619,7 +657,45 @@ footer nav a:hover{color:var(--ink)}
   const S = C.stripe || {};
   const yen = (n) => "¥" + Number(n).toLocaleString("ja-JP");
   const q = new URLSearchParams(location.search);
-  const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === "file:";
+
+  // ----- 言語（2026-12-04）-----
+  // 英語のときは、assets/i18n-en.js の訳で日本語を置き換える。値段・ボタンなどを入れる前に済ませる
+  const EN = window.LP_LANG === "en" && window.LP_EN ? window.LP_EN : null;
+  const U = EN ? EN.ui : null;
+  if (EN) {
+    const norm = (s) => s.replace(/\s+/g, " ").trim();
+    const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+    const walk = (el) => {
+      for (const c of Array.from(el.children)) {
+        if (c.matches("script,style,[data-no-i18n]")) continue;
+        if (c.dataset.en != null) { c.innerHTML = c.dataset.en; continue; }   // 同じ日本語でも場所で訳を変えたいときは data-en に書く
+        const k = norm(c.textContent);
+        if (k && has(EN.text, k)) { c.innerHTML = EN.text[k]; continue; }
+        walk(c);
+      }
+    };
+    walk(document.body);
+    document.querySelectorAll("[alt],[aria-label]").forEach((el) => {
+      ["alt", "aria-label"].forEach((a) => { const v = el.getAttribute(a); if (v && has(EN.attr, v)) el.setAttribute(a, EN.attr[v]); });
+    });
+    document.title = EN.meta.title;
+    const md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute("content", EN.meta.description);
+  }
+  // 切り替えボタン: 押すと ?lang= を付けて開き直す（ほかの ?utm_… などは残す）。今の位置あたりに戻す
+  document.querySelectorAll(".lang a").forEach((a) => {
+    const on = a.dataset.lang === (window.LP_LANG || "ja");
+    a.setAttribute("aria-current", String(on));
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (on) return;
+      try { localStorage.setItem("cosmake_lang", a.dataset.lang); sessionStorage.setItem("cosmake_scroll", String(Math.round(scrollY))); } catch (_) {}
+      const u = new URL(location.href);
+      u.searchParams.set("lang", a.dataset.lang);
+      location.href = u.toString();
+    });
+  });
   const nowQ = local && q.get("now");
   const now = nowQ ? new Date(/T/.test(nowQ) ? nowQ : nowQ + "T12:00:00+09:00") : new Date();
   // 発売前は false。openAt（発売の日時）を過ぎると自動で発売後の表示になる（2026-11-23〜）。
@@ -644,28 +720,33 @@ footer nav a:hover{color:var(--ink)}
       if (SA.price[p] == null || SA.price[p] >= P[p]) return;
       el.textContent = yen(P[p]); el.hidden = false;
     });
+    // 英語の日付（config.js の endTextEn など。無ければ日本語のまま）
+    const endE = SA.endTextEn || SA.endText, afterE = SA.afterTextEn || SA.afterText, periodE = SA.periodTextEn || SA.periodText;
     document.querySelectorAll(".js-salenote").forEach((el) => {
       const p = el.parentElement.querySelector(".js-price").dataset.p;
       if (SA.price[p] == null) return;
-      el.textContent = sale === "on"
+      if (U) el.textContent = sale === "on" ? U.saleNoteOn(endE, afterE, yen(P[p])) : U.saleNoteBefore(afterE, yen(P[p]));
+      else el.textContent = sale === "on"
         ? "発売記念価格・" + SA.endText + " まで。" + SA.afterText + "から " + yen(P[p])
         : "発売記念価格。" + SA.afterText + "から " + yen(P[p]);
       el.hidden = false;
     });
     document.querySelectorAll(".js-salebar").forEach((el) => {
-      el.innerHTML = "<b>" + (sale === "on" ? "発売記念セール中" : "発売記念セール") + "</b>" + (sale === "on" ? SA.endText + " まで" : SA.periodText);
+      if (U) el.innerHTML = sale === "on" ? U.saleBarOn(endE) : U.saleBarBefore(periodE);
+      else el.innerHTML = "<b>" + (sale === "on" ? "発売記念セール中" : "発売記念セール") + "</b>" + (sale === "on" ? SA.endText + " まで" : SA.periodText);
       el.hidden = false;
     });
     document.querySelectorAll(".js-sale-short").forEach((el) => {
-      el.textContent = sale === "on" ? "（発売記念価格・" + SA.endText + " まで）" : "（発売記念価格・" + SA.periodText + "）";
+      if (U) el.textContent = sale === "on" ? U.saleShortOn(endE) : U.saleShortBefore(periodE);
+      else el.textContent = sale === "on" ? "（発売記念価格・" + SA.endText + " まで）" : "（発売記念価格・" + SA.periodText + "）";
       el.hidden = false;
     });
   }
   const save = cur.face + cur.skin - cur.set;
-  document.querySelectorAll(".js-save").forEach((el) => { el.textContent = save > 0 ? "単品を 2 本買うより " + yen(save) + " お得" : ""; });
+  document.querySelectorAll(".js-save").forEach((el) => { el.textContent = save > 0 ? (U ? U.save(yen(save)) : "単品を 2 本買うより " + yen(save) + " お得") : ""; });
 
   // ----- 購入ボタン -----
-  const soonText = C.launchText ? C.launchText + " 発売" : "近日発売";
+  const soonText = U ? U.comingSoon : C.launchText ? C.launchText + " 発売" : "近日発売";
   document.querySelectorAll(".js-buy").forEach((el) => {
     let link = S[el.dataset.p];
     const code = sale === "on" && SA.promo && SA.promo[el.dataset.p];
@@ -673,14 +754,14 @@ footer nav a:hover{color:var(--ink)}
     const inPrice = !!el.closest("#price");
     if (open && link) { el.href = link; el.removeAttribute("aria-disabled"); return; }
     if (inPrice) { el.removeAttribute("href"); el.setAttribute("aria-disabled", "true"); el.textContent = soonText; }
-    else { el.href = "#price"; el.textContent = "価格を見る"; }
+    else { el.href = "#price"; el.textContent = U ? U.seePrice : "価格を見る"; }
   });
   if (!open) {
     document.querySelectorAll(".js-soon").forEach((el) => { el.hidden = false; });
-    document.querySelectorAll(".js-soon-text").forEach((el) => { el.textContent = C.launchText ? "COMING SOON · " + C.launchText + " 発売" : "COMING SOON"; });
+    document.querySelectorAll(".js-soon-text").forEach((el) => { el.textContent = C.launchText && !U ? "COMING SOON · " + C.launchText + " 発売" : "COMING SOON"; });
   } else if (sale === "on") {
     document.querySelectorAll(".js-soon").forEach((el) => { el.hidden = false; });
-    document.querySelectorAll(".js-soon-text").forEach((el) => { el.textContent = "SALE · " + SA.endText.replace(/（.）/, " ") + " まで"; });
+    document.querySelectorAll(".js-soon-text").forEach((el) => { el.textContent = U ? U.soonSale(SA.endTextEn || SA.endText) : "SALE · " + SA.endText.replace(/（.）/, " ") + " まで"; });
   }
 
   // ----- 体験版 -----
@@ -689,13 +770,14 @@ footer nav a:hover{color:var(--ink)}
       a.href = C.trialUrl;
       if (C.trialUrlMac) {   // Mac 版があるときは、すぐ下に Mac 用のリンクを出す
         const m = document.createElement("a");
-        m.href = C.trialUrlMac; m.target = "_blank"; m.rel = "noopener"; m.className = "btn lg ghost"; m.textContent = "Mac 版をダウンロード"; a.textContent = "Windows 版をダウンロード";
+        m.href = C.trialUrlMac; m.target = "_blank"; m.rel = "noopener"; m.className = "btn lg ghost";
+        m.textContent = U ? U.trialMac : "Mac 版をダウンロード"; a.textContent = U ? U.trialWin : "Windows 版をダウンロード";
         m.style.cssText = "margin-top:10px"; a.style.marginRight = "10px";
         a.after(m);
       }
       return;
     }
-    a.removeAttribute("href"); a.removeAttribute("target"); a.setAttribute("aria-disabled", "true"); a.textContent = "体験版は近日公開";
+    a.removeAttribute("href"); a.removeAttribute("target"); a.setAttribute("aria-disabled", "true"); a.textContent = U ? U.trialSoon : "体験版は近日公開";
   });
 
   // ----- 問い合わせ・SNS -----
@@ -710,12 +792,14 @@ footer nav a:hover{color:var(--ink)}
     const el = (tag, text) => { const n = document.createElement(tag); if (text) n.textContent = text; return n; };
     const box = document.querySelector(".js-history");
     HI.forEach((x) => {
+      // 英語のときは dateEn・itemsEn・noteEn（無ければ日本語のまま）
+      const date = (U && x.dateEn) || x.date, items = (U && x.itemsEn) || x.items || [], note = U && x.note ? x.noteEn || x.note : x.note;
       const row = el("div"); row.className = "ver";
-      const head = el("div"); head.append(el("h3", "v" + x.version), el("time", x.date));
+      const head = el("div"); head.append(el("h3", "v" + x.version), el("time", date));
       const body = el("div"), ul = el("ul");
-      (x.items || []).forEach(([tag, text]) => { const li = el("li"); if (tag) li.append(el("b", tag)); li.append(text); ul.append(li); });
+      items.forEach(([tag, text]) => { const li = el("li"); if (tag) li.append(el("b", tag)); li.append(text); ul.append(li); });
       body.append(ul);
-      if (x.note) { const p = el("p", x.note); p.className = "note"; body.append(p); }
+      if (note) { const p = el("p", note); p.className = "note"; body.append(p); }
       row.append(head, body); box.append(row);
     });
     document.getElementById("history").hidden = false;
@@ -727,19 +811,22 @@ footer nav a:hover{color:var(--ink)}
   if (SM.length) {
     const box = document.querySelector(".js-samples");
     const esc = (t) => String(t || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-    box.innerHTML = SM.map((x) => `
+    box.innerHTML = SM.map((x) => {
+      const label = (U && x.labelEn) || x.label, fx = (U && x.fxEn) || x.fx;
+      const bt = U ? label + " (" + U.before + ")" : label + "（補正前）", at = U ? label + " (" + U.after + ")" : label + "（補正後）";
+      return `
       <div class="reveal">
         <div class="ba js-ba">
-          <img class="before" src="${esc(x.before)}" alt="${esc(x.label)}（補正前）" loading="lazy">
-          <img class="after" src="${esc(x.after)}" alt="${esc(x.label)}（補正後）" loading="lazy">
+          <img class="before" src="${esc(x.before)}" alt="${esc(bt)}" loading="lazy">
+          <img class="after" src="${esc(x.after)}" alt="${esc(at)}" loading="lazy">
           <canvas class="vid" width="720" height="720" aria-hidden="true"></canvas>
           <video class="src" src="${esc(x.video)}" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
           <span class="bar"></span><span class="knob"></span>
           <span class="tag l">BEFORE</span><span class="tag r">AFTER</span>
-          <input type="range" min="0" max="100" value="50" aria-label="補正前と補正後の境目">
+          <input type="range" min="0" max="100" value="50" aria-label="${U ? "Before/after divider" : "補正前と補正後の境目"}">
         </div>
-        <p class="cap"><span><b>${esc(x.label)}</b></span><span>${esc(x.fx)}</span></p>
-      </div>`).join("");
+        <p class="cap"><span><b>${esc(label)}</b></span><span>${esc(fx)}</span></p>
+      </div>`; }).join("");
     document.getElementById("samples").hidden = false;
   }
 
@@ -822,6 +909,23 @@ footer nav a:hover{color:var(--ink)}
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
   } else document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+
+  // ----- 言語の後始末 -----
+  document.documentElement.classList.remove("i18n-wait");
+  try {   // 切り替えボタンで開き直したときは、前の位置あたりに戻す
+    const sy = sessionStorage.getItem("cosmake_scroll");
+    if (sy != null) { sessionStorage.removeItem("cosmake_scroll"); scrollTo({ top: +sy, behavior: "instant" }); }
+  } catch (_) {}
+  // 手元（localhost・ファイル）の英語表示では、訳のない日本語をコンソールに出す（index.html を直したら i18n-en.js も直す）
+  if (EN && local) {
+    const left = [], tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n; (n = tw.nextNode());) {
+      if (!/[぀-ヿ一-鿿]/.test(n.nodeValue) || n.parentElement.closest("script,style,[data-no-i18n],.only-ja")) continue;
+      left.push(n.nodeValue.trim());
+    }
+    if (left.length) console.warn("[i18n] 訳のない日本語 " + left.length + " 件:", left);
+    else console.info("[i18n] 訳のない日本語はありません");
+  }
 })();
 </script>
 </body>

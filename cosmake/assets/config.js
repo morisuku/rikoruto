@@ -32,6 +32,10 @@ window.LP_CONFIG = {
     periodText: "11月27日（金）〜12月4日（金）23:59",
     endText: "12月4日（金）23:59",
     afterText: "12月5日（土）",
+    // 英語の LP 用（2026-12-04）
+    periodTextEn: "Nov 27 – Dec 4, 23:59 JST",
+    endTextEn: "Dec 4, 23:59 JST",
+    afterTextEn: "Dec 5",
     promo: { face: "CMMAC", skin: "CMMAC", set: "CMMACSET" }, // 11/30 作成（12/4 23:59 で切れる）。前のコード CMLAUNCH・CMLAUNCHSET は 12/1 23:59 まで。空ならリンクにコードを付けない
   },
 
@@ -49,6 +53,7 @@ window.LP_CONFIG = {
   trialUrlMac: "https://drive.google.com/file/d/141eYnKW_Kt4EXA1_iBK-O-UWeaS7Zety/view?usp=sharing",   // 1.1.1
 
   // 更新履歴（新しい順。[種類, 内容] を並べる。空なら欄ごと隠れる）
+  //  英語の LP では dateEn・itemsEn・noteEn を使う（無ければ日本語のまま出る）
   history: [
     { version: "1.1.1", date: "2026年12月3日",
       items: [
@@ -57,6 +62,14 @@ window.LP_CONFIG = {
         ["修正", "Premiere で「左右をリンク」がオンのとき、右側の項目が最初から灰色で表示されるようにしました"],
         ["Match", "Mac で、エフェクトの［Match］から CosMake Match を自動で見つけるようにしました"],
         ["Match", "肌の加工がほとんどない写真では、Skin の値が入らないようにしました"],
+      ],
+      dateEn: "Dec 3, 2026",
+      itemsEn: [
+        ["Mac", "Now computes on the GPU (Metal) for faster exports (about 3× faster for Face + Skin on our Mac)"],
+        ["Fix", "Fixed a crash on Mac when Face's eye controls and Skin were used together"],
+        ["Fix", "In Premiere, right-side controls now appear grayed out from the start when \"Link left/right\" is on"],
+        ["Match", "On Mac, the effect's [Match] button now finds CosMake Match automatically"],
+        ["Match", "Skin values are no longer filled in for photos with almost no skin retouching"],
       ] },
     { version: "1.1.0", date: "2026年11月30日",
       items: [
@@ -68,11 +81,27 @@ window.LP_CONFIG = {
         ["Match", "Mac 版を追加（macOS 14 以降・Apple シリコン）。肌の白さ・明るさの新しい計算に合わせました（Windows 版も）"],
         ["修正", "DaVinci Resolve で、ライセンスの登録後に × 印が残りにくいようにしました"],
       ],
-      note: "目の明るさなど・髪・歯の新しい項目を使うときは、前に［解析］したクリップをもう一度［解析］してください。" },
+      note: "目の明るさなど・髪・歯の新しい項目を使うときは、前に［解析］したクリップをもう一度［解析］してください。",
+      dateEn: "Nov 30, 2026",
+      itemsEn: [
+        ["Mac", "Added the Mac version (macOS 12 or later, Apple silicon)"],
+        ["Face", "Added eye size, eye brightness, whiten eyes, remove redness and iris brightness. Left and right can be adjusted separately, with area, position and feather controls"],
+        ["Face", "Added \"Keep hair still\" so retouching doesn't move the hair (on/off)"],
+        ["Skin", "Skin fairness, brightness and color temperature now blend in more naturally"],
+        ["Skin", "Added teeth whitening"],
+        ["Match", "Added the Mac version (macOS 14 or later, Apple silicon). Updated to the new skin fairness/brightness calculation (Windows too)"],
+        ["Fix", "In DaVinci Resolve, the × mark is less likely to remain after registering your license"],
+      ],
+      noteEn: "To use the new eye, hair and teeth controls, press [Analyze] again on clips you analyzed before." },
     { version: "1.0.0", date: "2026年11月27日",
       items: [
         ["", "発売（Windows 版）"],
         ["修正", "シミ消しを強くしたときに出ることがあった、黒い点とちらつきを直しました"],
+      ],
+      dateEn: "Nov 27, 2026",
+      itemsEn: [
+        ["", "Released (Windows)"],
+        ["Fix", "Fixed black dots and flicker that could appear with strong spot removal"],
       ] },
   ],
 
@@ -89,7 +118,7 @@ window.LP_CONFIG = {
   samples: [
     // 11/27 非表示（ミスあり）: { video: "assets/samples/04.mp4", before: "assets/samples/04-before.jpg", after: "assets/samples/04-after.jpg", label: "年配の女性・肌のしわとシミ", fx: "Face＋Skin" },
     // 11/27 非表示（ミスあり）: { video: "assets/samples/06.mp4", before: "assets/samples/06-before.jpg", after: "assets/samples/06-after.jpg", label: "メガネの男性", fx: "Face＋Skin" },
-    { video: "assets/samples/07.mp4", before: "assets/samples/07-before.jpg", after: "assets/samples/07-after.jpg", label: "男性・頬のシミ", fx: "Face＋Skin" },
-    { video: "assets/samples/12.mp4", before: "assets/samples/12-before.jpg", after: "assets/samples/12-after.jpg", label: "笑顔の女性", fx: "Face＋Skin" },
+    { video: "assets/samples/07.mp4", before: "assets/samples/07-before.jpg", after: "assets/samples/07-after.jpg", label: "男性・頬のシミ", fx: "Face＋Skin", labelEn: "Man · spots on the cheek", fxEn: "Face + Skin" },
+    { video: "assets/samples/12.mp4", before: "assets/samples/12-before.jpg", after: "assets/samples/12-after.jpg", label: "笑顔の女性", fx: "Face＋Skin", labelEn: "Smiling woman", fxEn: "Face + Skin" },
   ],
 };
