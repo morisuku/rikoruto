@@ -544,7 +544,7 @@ footer nav a:hover{color:var(--ink)}
         <a class="btn ghost js-buy" data-p="skin" href="#price">Skin を購入</a>
       </div>
     </div>
-    <p class="fine">決済は Stripe で行います。支払いが終わると、その画面でライセンスキーとダウンロードリンクが表示され、同じ内容がメールでも届きます。</p>
+    <p class="fine" data-en-ready="Payment is handled by Stripe. Prices are in Japanese yen (JPY); your card issuer converts them to your currency. After payment, your license key and download link appear on screen and are also sent by email.">決済は Stripe で行います。支払いが終わると、その画面でライセンスキーとダウンロードリンクが表示され、同じ内容がメールでも届きます。</p>
   </div>
 </section>
 
@@ -580,7 +580,7 @@ footer nav a:hover{color:var(--ink)}
       <tr><th>ソフト</th><td>Adobe Premiere、または DaVinci Resolve Studio<br><span class="note">動作確認（Windows）: Premiere 26.x・DaVinci Resolve Studio 21</span><br><span class="note">動作確認（Mac）: Premiere 2027・DaVinci Resolve 21.2（無償版）</span></td></tr>
       <tr><th>グラフィックボード</th><td>NVIDIA のグラフィックボードがあると速く動きます。<br><span class="note">なくても動きますが、プレビューの再生はカクつき、書き出しにも時間がかかります。DaVinci Resolve では［解析］も遅くなります（目安は 1 コマ約 1 秒）。</span></td></tr>
       <tr><th>インターネット</th><td>ライセンスの登録時と、7 日ごとの確認に使います。<br><span class="note">つながらない日が続いても、21 日までは使えます。顔の解析にはインターネットを使いません。</span></td></tr>
-      <tr><th>言語</th><td>日本語</td></tr>
+      <tr><th>言語</th><td data-en-ready="English or Japanese (separate downloads)">日本語</td></tr>
     </table>
   </div>
 </section>
@@ -605,7 +605,7 @@ footer nav a:hover{color:var(--ink)}
       <details><summary>返金はできますか？</summary><p>デジタル商品のため、購入後の返金は原則お受けしていません。体験版ですべての機能を試せるので、お使いの PC と素材で動くことを確かめてからご購入ください。</p></details>
       <details><summary>領収書はもらえますか？</summary><p>決済後、Stripe から購入時のメールアドレスに領収書が届きます。</p></details>
       <!-- 英語のときだけ出す質問 -->
-      <details class="only-en"><summary>Is the plugin in English?</summary><p>The effect controls are currently in Japanese. An English version is in preparation. You can try everything with the free trial first.</p></details>
+      <details class="only-en"><summary>Is the plugin in English?</summary><p data-en-ready="Yes. The downloads on this page are the English version, for both Windows and Mac. After purchase, choose the files with _EN in the name.">The effect controls are currently in Japanese. An English version is in preparation. You can try everything with the free trial first.</p></details>
       <details class="only-en"><summary>Which currency will I pay in?</summary><p>Prices are in Japanese yen (JPY). Your card issuer converts the amount to your currency, so the final amount depends on their exchange rate and fees.</p></details>
     </div>
   </div>
@@ -785,6 +785,9 @@ footer nav a:hover{color:var(--ink)}
     document.querySelectorAll(".js-soon-text").forEach((el) => { el.textContent = U ? U.soonSale(SA.endTextEn || SA.endText) : "SALE · " + SA.endText.replace(/（.）/, " ") + " まで"; });
   }
 
+  // 英語版の zip のリンクが 2 つともそろったら、「英語版は準備中」などの文を差し替える（2026-12-21）
+  if (U && C.trialUrlEn && C.trialUrlMacEn) document.querySelectorAll("[data-en-ready]").forEach((el) => { el.innerHTML = el.dataset.enReady; });
+
   // ----- 体験版 -----
   // 英語の LP では英語版の zip（config.js の trialUrlEn・trialUrlMacEn。空なら日本語版と同じ）
   const trialWin = (U && C.trialUrlEn) || C.trialUrl, trialMac = (U && C.trialUrlMacEn) || C.trialUrlMac;
@@ -802,6 +805,27 @@ footer nav a:hover{color:var(--ink)}
     }
     a.removeAttribute("href"); a.removeAttribute("target"); a.setAttribute("aria-disabled", "true"); a.textContent = U ? U.trialSoon : "体験版は近日公開";
   });
+
+  // ----- 押された数（2026-12-20）-----
+  // 体験版・購入ボタンが押された数と、宣伝のリンク（utm_source）・英語ページで来た数を、窓口の clicks シートに記録する。
+  // 送るのは「何を・来た場所・言語」だけ。localhost では送らず、window.__hits に入れる（確認用）
+  const hit = (e) => {
+    const o = { action: "hit", e, ref: ref.replace(/(^|_)en$/, ""), lang: EN ? "en" : "ja" };
+    if (local) { (window.__hits = window.__hits || []).push(o); return; }
+    if (!C.countHits || !C.licenseUrl) return;
+    try { fetch(C.licenseUrl + "?" + new URLSearchParams(o), { mode: "no-cors", keepalive: true, credentials: "omit" }).catch(() => {}); } catch (_) {}
+  };
+  if (ref) {   // 宣伝から来た人・英語の人だけ、1 回の訪問につき 1 回
+    let seen = false;
+    try { seen = !!sessionStorage.getItem("cosmake_visit"); sessionStorage.setItem("cosmake_visit", "1"); } catch (_) {}
+    if (!seen) hit("visit");
+  }
+  document.querySelectorAll(".js-trial").forEach((a) => {
+    if (!a.href) return;
+    a.addEventListener("click", () => hit("trial_win"));
+    if (trialMac && a.nextElementSibling) a.nextElementSibling.addEventListener("click", () => hit("trial_mac"));
+  });
+  document.querySelectorAll(".js-buy").forEach((a) => a.addEventListener("click", () => { if (/^https:\/\/buy\.stripe\.com/.test(a.href)) hit("buy_" + a.dataset.p); }));
 
   // ----- 問い合わせ・SNS -----
   document.querySelectorAll(".js-contact").forEach((a) => { if (C.contactEmail) a.href = "mailto:" + C.contactEmail; else a.hidden = true; });

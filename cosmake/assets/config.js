@@ -7,6 +7,9 @@ window.LP_CONFIG = {
   // （Drive のリンクは Apps Script 側の DRIVE_URL に入れる。このファイルには書かない）
   licenseUrl: "https://script.google.com/macros/s/AKfycbz8M6UT_nZiKIfpHykVNuUXeMxsKam35vJ5Fik0o5xfXhnUNMlyHGnd_KYgGeyu3iOM/exec",
 
+  // 体験版・購入ボタンが押された数を窓口の clicks シートに記録する（窓口の Code.gs を 2026-12-20 以降の版にしてから true にする）
+  countHits: true,
+
   // ---- LP（index.html）----
   // 発売するまで false。false の間は購入ボタンが「近日発売」になり、Stripe には飛ばない
   // （localhost で ?open=1 を付けると、発売後の見た目を確かめられる）
@@ -53,8 +56,8 @@ window.LP_CONFIG = {
   trialUrlMac: "https://drive.google.com/file/d/19hO8L-NP3GNg-Oh_g02yxtJvyN7lKBA6/view?usp=sharing",   // 1.2.0
 
   // 英語の LP の体験版（英語版の zip を Drive に置いたら、その共有リンクを入れる。空なら上の日本語版のリンクを出す）
-  trialUrlEn: "",      // CosMake_v1.2.0_Windows_EN.zip（Drive に上げたら入れる）
-  trialUrlMacEn: "",   // CosMake_v1.2.0_Mac_EN.zip（同じ）
+  trialUrlEn: "https://drive.google.com/file/d/11p8KJrCRnyRE7PThMrQRFRYiWeqIPkfb/view?usp=sharing",      // CosMake_v1.2.0_Windows_EN.zip
+  trialUrlMacEn: "https://drive.google.com/file/d/1g3DFrWofI0DTOTklB_Z5JNlIsOATELH0/view?usp=sharing",   // CosMake_v1.2.0_Mac_EN.zip
 
   // 更新履歴（新しい順。[種類, 内容] を並べる。空なら欄ごと隠れる）
   //  英語の LP では dateEn・itemsEn・noteEn を使う（無ければ日本語のまま出る）
@@ -65,6 +68,7 @@ window.LP_CONFIG = {
         ["Match", "加工してもらった写真から、口紅とチークの濃さ・色も合わせるようにしました"],
         ["プリセット", "化粧の値も保存・読み込みできます（Premiere と DaVinci Resolve で同じファイルを使えます）"],
         ["修正", "動物の顔などを人の顔と間違えて解析することがある不具合を直しました"],
+        ["英語版", "画面が英語の版を追加（Windows・Mac。ファイル名の最後が _EN）"],
       ],
       note: "1.1.0 より前の版で［解析］したクリップで化粧を使うときは、もう一度［解析］してください。",
       dateEn: "Dec 20, 2026",
@@ -73,6 +77,7 @@ window.LP_CONFIG = {
         ["Match", "Now also matches lipstick and blush amount and color from the retouched photo"],
         ["Presets", "Makeup values are saved and loaded too (the same file works in Premiere and DaVinci Resolve)"],
         ["Fix", "Fixed analysis sometimes treating an animal's face as a person's face"],
+        ["English", "Added the English version for Windows and Mac (files ending in _EN)"],
       ],
       noteEn: "To use makeup on clips you analyzed with a version earlier than 1.1.0, press [Analyze] again." },
     { version: "1.1.1", date: "2026年12月3日",

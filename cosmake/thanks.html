@@ -51,6 +51,7 @@ code.inline{font:500 13px var(--mono);background:rgba(255,255,255,.06);padding:2
 .spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,122,168,.25);border-top-color:var(--accent);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
 [hidden]{display:none!important}
+html[lang="en"] .only-ja,html[lang="ja"] .only-en{display:none!important}
 footer{border-top:1px solid var(--line);padding:22px 0;font-size:12px;color:var(--muted)}
 @media (prefers-color-scheme: light){
   :root{--bg:#fbf8fc;--panel:#ffffff;--line:rgba(30,10,40,.12);--ink:#21162a;--sub:#4c4255;--muted:#7a6f82}
@@ -65,62 +66,62 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:12px;color:var(
 
 <main class="wrap">
   <p class="eyebrow">THANK YOU</p>
-  <h1>ご購入ありがとうございます</h1>
+  <h1 data-en="Thank you for your purchase">ご購入ありがとうございます</h1>
 
   <div id="loading" class="card"><p style="margin:0"><span class="spin"></span><span id="loading-text">ライセンスキーを発行しています…</span></p>
-    <p class="small" style="margin:6px 0 0">10 秒ほどかかることがあります。このままお待ちください。</p></div>
+    <p class="small" style="margin:6px 0 0" data-en="This can take about 10 seconds. Please keep this page open.">10 秒ほどかかることがあります。このままお待ちください。</p></div>
 
   <div id="error" class="card warn" hidden>
-    <h3>ライセンスキーを表示できませんでした</h3>
+    <h3 data-en="Your license key could not be shown">ライセンスキーを表示できませんでした</h3>
     <p id="error-msg" style="margin:0"></p>
-    <p style="margin:10px 0 0">お支払いが完了していれば、ライセンスキーとダウンロードリンクはメールでも届きます。届かない場合は、<span class="js-contact">お問い合わせ先</span>までご連絡ください。</p>
-    <p style="margin:14px 0 0"><a class="btn ghost" href="" id="retry">もう一度読み込む</a></p>
+    <p style="margin:10px 0 0" data-en="If your payment went through, the license key and download link are also sent by email. If you do not receive it, please contact &lt;span class=&quot;js-contact&quot;&gt;us&lt;/span&gt;.">お支払いが完了していれば、ライセンスキーとダウンロードリンクはメールでも届きます。届かない場合は、<span class="js-contact">お問い合わせ先</span>までご連絡ください。</p>
+    <p style="margin:14px 0 0"><a class="btn ghost" href="" id="retry" data-en="Reload">もう一度読み込む</a></p>
   </div>
 
   <div id="done" hidden>
     <p class="lead"><span class="product" id="product"></span><br>
-      ライセンスキーとダウンロードリンクを、<b id="mail" style="color:var(--ink)"></b> にもお送りしました。</p>
+      <span data-en="Your license key and download link were also sent to">ライセンスキーとダウンロードリンクを、</span><span class="only-en">&nbsp;</span><b id="mail" style="color:var(--ink)"></b><span data-en="."> にもお送りしました。</span></p>
 
     <div class="card">
-      <h3>ライセンスキー</h3>
-      <div class="keybox"><code id="key"></code><button class="btn ghost" id="copy" type="button">コピー</button></div>
-      <p class="small" style="margin:10px 0 0">1 つのキーで PC 2 台まで（Windows と Mac を合わせて 2 台）。同じ PC の Premiere と DaVinci Resolve の両方で使えます。キーはほかの人と共有しないでください。</p>
+      <h3 data-en="License key">ライセンスキー</h3>
+      <div class="keybox"><code id="key"></code><button class="btn ghost" id="copy" type="button" data-en="Copy">コピー</button></div>
+      <p class="small" style="margin:10px 0 0" data-en="One key works on up to 2 computers (Windows and Mac combined), in both Premiere and DaVinci Resolve. Please do not share your key.">1 つのキーで PC 2 台まで（Windows と Mac を合わせて 2 台）。同じ PC の Premiere と DaVinci Resolve の両方で使えます。キーはほかの人と共有しないでください。</p>
     </div>
 
     <div class="card">
-      <h3>ダウンロード</h3>
-      <a class="btn lg" id="dl" href="#" target="_blank" rel="noopener">Google Drive を開く</a>
-      <p style="margin:14px 0 0">お使いの PC に合わせて、Windows 用（<code class="inline">CosMake_v◯_Windows.zip</code>）か Mac 用（<code class="inline">CosMake_v◯_Mac.zip</code>）をダウンロードしてください。お手本の写真に合わせるアプリ「CosMake Match」も同じ場所にあります（<code class="inline">CosMake_Match_v◯_Windows.zip</code>・<code class="inline">CosMake_Match_v◯_Mac.zip</code>）。アップデートも同じ場所に置かれます。</p>
+      <h3 data-en="Download">ダウンロード</h3>
+      <a class="btn lg" id="dl" href="#" target="_blank" rel="noopener" data-en="Open Google Drive">Google Drive を開く</a>
+      <p style="margin:14px 0 0" data-en="Download the file with &lt;b&gt;_EN&lt;/b&gt; in its name: &lt;code class=&quot;inline&quot;&gt;CosMake_v…_Windows_EN.zip&lt;/code&gt; for Windows or &lt;code class=&quot;inline&quot;&gt;CosMake_v…_Mac_EN.zip&lt;/code&gt; for Mac. The app that matches a retouched photo, CosMake Match, is in the same folder (&lt;code class=&quot;inline&quot;&gt;CosMake_Match_v…_Windows_EN.zip&lt;/code&gt; / &lt;code class=&quot;inline&quot;&gt;CosMake_Match_v…_Mac_EN.zip&lt;/code&gt;). Files without _EN are the Japanese version. Updates are posted there too.">お使いの PC に合わせて、Windows 用（<code class="inline">CosMake_v◯_Windows.zip</code>）か Mac 用（<code class="inline">CosMake_v◯_Mac.zip</code>）をダウンロードしてください。お手本の写真に合わせるアプリ「CosMake Match」も同じ場所にあります（<code class="inline">CosMake_Match_v◯_Windows.zip</code>・<code class="inline">CosMake_Match_v◯_Mac.zip</code>）。アップデートも同じ場所に置かれます。</p>
     </div>
 
-    <div class="card" id="dc-box" hidden style="border-color:rgba(88,101,242,.55);background:rgba(88,101,242,.08)">
+    <div class="card only-ja" id="dc-box" hidden style="border-color:rgba(88,101,242,.55);background:rgba(88,101,242,.08)">
       <h3>購入者専用 Discord</h3>
       <p style="margin:0">使い方の質問、アップデートのお知らせ、作例の共有はこちらで。</p>
       <p style="margin:12px 0 0"><a class="btn" id="dc" href="#" target="_blank" rel="noopener" style="background:#5865f2;color:#fff">Discord に参加する</a></p>
     </div>
 
-    <h2>使い始めるまで</h2>
+    <h2 data-en="Getting started">使い始めるまで</h2>
     <ol>
-      <li>Premiere と DaVinci Resolve を閉じます。</li>
-      <li><b>Windows</b>: ZIP を展開し（右クリック →「すべて展開」）、中の「1_Install.cmd」をダブルクリックします。「Windows によって PC が保護されました」と出たら「詳細情報」→「実行」、管理者の確認が出たら「はい」。Premiere 用と DaVinci 用が一度に入ります。<br><b>Mac</b>: ZIP を展開し、中の「.pkg」をダブルクリックして、画面のとおりに進めます（Mac のパスワードを聞かれます）。</li>
-      <li>ソフトを起動し、エフェクトをクリップにかけます。
+      <li data-en="Quit Premiere and DaVinci Resolve.">Premiere と DaVinci Resolve を閉じます。</li>
+      <li data-en="&lt;b&gt;Windows&lt;/b&gt;: extract the ZIP (right-click &gt; Extract All) and double-click 1_Install.cmd. If “Windows protected your PC” appears, click More info &gt; Run anyway. If asked for administrator permission, click Yes. The effects are added to both apps at once.&lt;br&gt;&lt;b&gt;Mac&lt;/b&gt;: extract the ZIP, double-click the .pkg file and follow the steps (you will be asked for your Mac password)."><b>Windows</b>: ZIP を展開し（右クリック →「すべて展開」）、中の「1_Install.cmd」をダブルクリックします。「Windows によって PC が保護されました」と出たら「詳細情報」→「実行」、管理者の確認が出たら「はい」。Premiere 用と DaVinci 用が一度に入ります。<br><b>Mac</b>: ZIP を展開し、中の「.pkg」をダブルクリックして、画面のとおりに進めます（Mac のパスワードを聞かれます）。</li>
+      <li><span data-en="Open your app and apply the effect to a clip.">ソフトを起動し、エフェクトをクリップにかけます。</span>
         <div class="cols" style="margin-top:8px">
-          <div class="card" style="margin:0"><h3>Premiere</h3><p class="small" style="margin:0">エフェクト → ビデオエフェクト → <b>CosMake</b> → CosMake Face / CosMake Skin</p></div>
-          <div class="card" style="margin:0"><h3>DaVinci Resolve</h3><p class="small" style="margin:0">カラーページの OpenFX → <b>CosMake</b> → CosMake Face / CosMake Skin</p></div>
+          <div class="card" style="margin:0"><h3>Premiere</h3><p class="small" style="margin:0" data-en="Effects &gt; Video Effects &gt; &lt;b&gt;CosMake&lt;/b&gt; &gt; CosMake Face / CosMake Skin">エフェクト → ビデオエフェクト → <b>CosMake</b> → CosMake Face / CosMake Skin</p></div>
+          <div class="card" style="margin:0"><h3>DaVinci Resolve</h3><p class="small" style="margin:0" data-en="Color page &gt; OpenFX &gt; &lt;b&gt;CosMake&lt;/b&gt; &gt; CosMake Face / CosMake Skin">カラーページの OpenFX → <b>CosMake</b> → CosMake Face / CosMake Skin</p></div>
         </div>
       </li>
-      <li>エフェクトの［ライセンス］ボタンを押し、上のキーを貼り付けて「登録する」を押します。映像の × 印が消えれば完了です。</li>
-      <li>［解析］ボタンで顔を解析すると、補正がかかります。前の版で解析したクリップで、目の明るさなど・髪・歯の項目を使うときは、もう一度［解析］してください。</li>
-      <li>［Match］を使うときは、先に CosMake Match を一度開いておきます。Windows は展開したフォルダの「CosMakeMatch.exe」、Mac は .pkg で入れたあと「アプリケーション」フォルダの「CosMake Match」です（Mac は macOS 14 以降）。</li>
+      <li data-en="Press [License] in the effect, paste the key above and press [Register]. When the red X disappears, you are done.">エフェクトの［ライセンス］ボタンを押し、上のキーを貼り付けて「登録する」を押します。映像の × 印が消えれば完了です。</li>
+      <li data-en="Press [Analyze] to read the face, then adjust the sliders. To use the eye, hair, teeth or makeup controls on clips analyzed with an earlier version, press [Analyze] again.">［解析］ボタンで顔を解析すると、補正がかかります。前の版で解析したクリップで、目の明るさなど・髪・歯の項目を使うときは、もう一度［解析］してください。</li>
+      <li data-en="To use [Match], open CosMake Match once first: CosMakeMatch.exe in the extracted folder on Windows, or CosMake Match in the Applications folder after installing the .pkg on Mac (macOS 14 or later).">［Match］を使うときは、先に CosMake Match を一度開いておきます。Windows は展開したフォルダの「CosMakeMatch.exe」、Mac は .pkg で入れたあと「アプリケーション」フォルダの「CosMake Match」です（Mac は macOS 14 以降）。</li>
     </ol>
-    <p id="guide-wrap" hidden>詳しくは <a id="guide" href="#" target="_blank" rel="noopener">説明書</a> をご覧ください。</p>
+    <p id="guide-wrap" class="only-ja" hidden>詳しくは <a id="guide" href="#" target="_blank" rel="noopener">説明書</a> をご覧ください。</p>
   </div>
 
-  <h2>サポート</h2>
-  <p>困ったときは、<span class="js-dc-wrap" hidden><a class="js-dc" href="#">Discord</a> または </span><span class="js-contact">問い合わせ先</span> までご連絡ください。</p>
+  <h2 data-en="Support">サポート</h2>
+  <p><span data-en="Need help? Email">困ったときは、</span><span class="only-en">&nbsp;</span><span class="js-dc-wrap only-ja" hidden><a class="js-dc" href="#">Discord</a> または </span><span class="js-contact">問い合わせ先</span><span data-en="."> までご連絡ください。</span></p>
 </main>
 
-<footer><div class="wrap">CosMake — 映像制作リコルト</div></footer>
+<footer><div class="wrap" data-en="CosMake — Rikoruto (video production)">CosMake — 映像制作リコルト</div></footer>
 
 <script>
 (function () {
@@ -137,6 +138,39 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:12px;color:var(
   });
   if (C.discordUrl) { document.querySelector(".js-dc").href = C.discordUrl; document.querySelector(".js-dc-wrap").hidden = false; }
 
+  // ----- 言語（2026-12-20）-----
+  // 窓口の返事に lang:"en" があれば英語（英語の LP から買った人）。返事が来るまでは、LP と同じ決め方
+  // （?lang ＞ LP で選んだ言語 ＞ ブラウザ）。日本語は data-ja に控えて、行き来できるようにする
+  let EN = false;
+  const contacts = () => document.querySelectorAll(".js-contact").forEach((el) => {
+    if (C.contactEmail) el.innerHTML = '<a href="mailto:' + C.contactEmail + '">' + C.contactEmail + "</a>";
+  });
+  function setLang(en) {
+    EN = en;
+    document.documentElement.lang = en ? "en" : "ja";
+    document.title = en ? "Thank you for your purchase — CosMake" : "ご購入ありがとうございます — CosMake";
+    document.querySelectorAll("[data-en]").forEach((el) => {
+      if (el.dataset.ja == null) el.dataset.ja = el.innerHTML;
+      el.innerHTML = en ? el.dataset.en : el.dataset.ja;
+    });
+    $("loading-text").textContent = en ? "Issuing your license key…" : "ライセンスキーを発行しています…";
+    contacts();
+  }
+  let want = q.get("lang");
+  try { want = want || localStorage.getItem("cosmake_lang"); } catch (e) {}
+  if (want !== "en" && want !== "ja") want = /^ja\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "ja") ? "ja" : "en";
+  setLang(want === "en");
+
+  const MESSAGES_EN = {
+    no_session: "No order number was found. Please check your purchase email for the license key and download link.",
+    bad_session: "The order number is not valid.",
+    not_found: "The order was not found.",
+    unpaid: "The payment is not complete yet. Please reload this page after it is done.",
+    other_product: "This order does not seem to be for CosMake.",
+    busy: "The server is busy. Please wait a moment and reload.",
+    network: "Could not reach the license server. Please check your internet connection and reload.",
+    config: "The license server is not set up yet (licenseUrl in config.js).",
+  };
   const MESSAGES = {
     no_session: "注文番号が見つかりません。ライセンスキーとダウンロードリンクは、購入時のメールでご確認ください。",
     bad_session: "注文番号の形式が正しくありません。",
@@ -150,16 +184,17 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:12px;color:var(
   function fail(code) {
     $("loading").hidden = true;
     $("error").hidden = false;
-    $("error-msg").textContent = MESSAGES[code] || "エラーが発生しました（" + code + "）。";
+    $("error-msg").textContent = EN ? MESSAGES_EN[code] || "Something went wrong (" + code + ")." : MESSAGES[code] || "エラーが発生しました（" + code + "）。";
   }
   function show(r) {
+    if (r.lang === "en" && !EN) setLang(true);
     $("loading").hidden = true;
     $("done").hidden = false;
     $("product").textContent = r.productName || "CosMake";
     $("key").textContent = r.key;
-    $("mail").textContent = r.email || "購入時のメールアドレス";
+    $("mail").textContent = r.email || (EN ? "your email address" : "購入時のメールアドレス");
     if (r.downloadUrl) $("dl").href = r.downloadUrl;
-    else { $("dl").removeAttribute("href"); $("dl").textContent = "メールのリンクからダウンロードしてください"; }
+    else { $("dl").removeAttribute("href"); $("dl").textContent = EN ? "Please use the link in your email" : "メールのリンクからダウンロードしてください"; }
     if (r.guideUrl) { $("guide").href = r.guideUrl; $("guide-wrap").hidden = false; }
     if (r.discordUrl) {
       $("dc").href = r.discordUrl; $("dc-box").hidden = false;
@@ -172,13 +207,13 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:12px;color:var(
   $("copy").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText($("key").textContent);
-      $("copy").textContent = "コピーしました";
+      $("copy").textContent = EN ? "Copied" : "コピーしました";
     } catch (e) {
       const r = document.createRange(); r.selectNodeContents($("key"));
       const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-      $("copy").textContent = "選択しました（Ctrl+C でコピー）";
+      $("copy").textContent = EN ? "Selected (Ctrl+C to copy)" : "選択しました（Ctrl+C でコピー）";
     }
-    setTimeout(() => { $("copy").textContent = "コピー"; }, 2500);
+    setTimeout(() => { $("copy").textContent = EN ? "Copy" : "コピー"; }, 2500);
   });
   $("retry").href = location.href;
 
@@ -196,7 +231,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:12px;color:var(
   (async () => {
     let last = "network";
     for (let i = 0; i < 3; i++) {
-      if (i) { $("loading-text").textContent = "ライセンスキーを発行しています…（再試行 " + i + "/2）"; await wait(1500 * i); }
+      if (i) { $("loading-text").textContent = EN ? "Issuing your license key… (retry " + i + "/2)" : "ライセンスキーを発行しています…（再試行 " + i + "/2）"; await wait(1500 * i); }
       try {
         const r = await getJson(url + "&try=" + i, 25000);
         if (r.ok) return show(r);
