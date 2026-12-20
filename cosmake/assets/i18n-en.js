@@ -119,6 +119,13 @@ window.LP_EN = {
     "肌の白さ": "Skin fairness",
     "肌の明るさ": "Skin brightness",
     "歯のホワイトニング": "Teeth whitening",
+    "化粧": "Makeup",
+    "口紅": "Lipstick",
+    "口紅の色": "Lipstick color",
+    "口紅のつや": "Lipstick gloss",
+    "チーク": "Blush",
+    "チークの色": "Blush color",
+    "チークの広さ・位置": "Blush size & position",
     "シェーディング": "Shading",
     "肌色の判定": "Skin detection",
     "境目のぼかし": "Edge feather",
@@ -172,8 +179,8 @@ window.LP_EN = {
     "Match を押す": 'Press <span class="btnmock">Match</span>',
     "2 枚の画像を入れると、1〜3 分でスライダーに数値が入ります。結果はプリセットとしても残ります。":
       "Load the two images, and the sliders are filled in within 1–3 minutes. The result is also saved as a preset.",
-    "目を大きくする加工は合わせられません。写真全体の色のフィルターは、カラー補正の分としてお知らせします。":
-      "Eye enlargement can't be matched. Color filters applied to the whole photo are shown separately as a color-correction difference.",
+    "口紅とチークの濃さ・色も合わせます。目を大きくする加工は合わせられません。写真全体の色のフィルターは、カラー補正の分としてお知らせします。":
+      "Lipstick and blush amount and color are matched too. Eye enlargement can't be matched. Color filters applied to the whole photo are shown separately as a color-correction difference.",
 
     // ---- 作った人 ----
     "撮る側が、自分の編集のために作りました。": '<span class="nb">Built by a shooter,</span> <span class="nb">for my own edits.</span>',

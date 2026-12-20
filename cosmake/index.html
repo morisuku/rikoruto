@@ -411,6 +411,7 @@ footer nav a:hover{color:var(--ink)}
         <div class="group"><dt>気になる所</dt><dd><span>ムラ取り</span><span>シミ・ニキビ消し</span><span>テカリ抑え</span><span>くま</span></dd></div>
         <div class="group"><dt>肌の色</dt><dd><span>肌の色温度</span><span>肌の白さ</span><span>肌の明るさ</span></dd></div>
         <div class="group"><dt>歯</dt><dd><span>歯のホワイトニング</span></dd></div>
+        <div class="group"><dt>化粧</dt><dd><span>口紅</span><span>口紅の色</span><span>口紅のつや</span><span>チーク</span><span>チークの色</span><span>チークの広さ・位置</span></dd></div>
         <div class="group"><dt>立体感</dt><dd><span>シェーディング</span></dd></div>
         <div class="group"><dt>範囲</dt><dd><span>肌色の判定</span><span>境目のぼかし</span><span>マスク表示</span></dd></div>
       </dl>
@@ -488,7 +489,7 @@ footer nav a:hover{color:var(--ink)}
       <div class="step reveal"><span class="n">STEP 02</span><h3>加工して返してもらう</h3><p>「このくらいが好き」というところまで、いつものアプリで加工してもらいます。</p></div>
       <div class="step reveal"><span class="n">STEP 03</span><h3><span class="btnmock">Match</span> を押す</h3><p>2 枚の画像を入れると、1〜3 分でスライダーに数値が入ります。結果はプリセットとしても残ります。</p></div>
     </div>
-    <p class="note" style="text-align:center;margin-top:18px">目を大きくする加工は合わせられません。写真全体の色のフィルターは、カラー補正の分としてお知らせします。</p>
+    <p class="note" style="text-align:center;margin-top:18px">口紅とチークの濃さ・色も合わせます。目を大きくする加工は合わせられません。写真全体の色のフィルターは、カラー補正の分としてお知らせします。</p>
   </div>
 </section>
 
@@ -670,6 +671,7 @@ footer nav a:hover{color:var(--ink)}
       for (const c of Array.from(el.children)) {
         if (c.matches("script,style,[data-no-i18n]")) continue;
         if (c.dataset.en != null) { c.innerHTML = c.dataset.en; continue; }   // 同じ日本語でも場所で訳を変えたいときは data-en に書く
+        if (c.tagName === "DD") { walk(c); continue; }   // 項目が 1 つだけの欄で、枠（span）ごと置き換わらないように
         const k = norm(c.textContent);
         if (k && has(EN.text, k)) { c.innerHTML = EN.text[k]; continue; }
         walk(c);
@@ -745,12 +747,31 @@ footer nav a:hover{color:var(--ink)}
   const save = cur.face + cur.skin - cur.set;
   document.querySelectorAll(".js-save").forEach((el) => { el.textContent = save > 0 ? (U ? U.save(yen(save)) : "単品を 2 本買うより " + yen(save) + " お得") : ""; });
 
+  // ----- どこから来たか（2026-12-04）-----
+  // ?utm_source=tiktok（か ?ref=）を 7 日間覚え、購入ボタンに client_reference_id として付ける。
+  // Stripe の支払い（Checkout Session）の client_reference_id で、どこから売れたかを数える。
+  // 英語の LP から買ったときは最後に「_en」を付ける（例 tiktok_en。印がなければ en）。
+  const ref = (() => {
+    const clean = (s) => String(s || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 60);
+    let r = clean(q.get("utm_source") || q.get("ref"));
+    try {
+      if (r) localStorage.setItem("cosmake_ref", JSON.stringify({ r, t: Date.now() }));
+      else {
+        const o = JSON.parse(localStorage.getItem("cosmake_ref") || "null");
+        if (o && Date.now() - o.t < 7 * 864e5) r = clean(o.r);
+      }
+    } catch (_) {}
+    if (window.LP_LANG === "en") r = r ? r + "_en" : "en";
+    return r;
+  })();
+
   // ----- 購入ボタン -----
   const soonText = U ? U.comingSoon : C.launchText ? C.launchText + " 発売" : "近日発売";
   document.querySelectorAll(".js-buy").forEach((el) => {
     let link = S[el.dataset.p];
     const code = sale === "on" && SA.promo && SA.promo[el.dataset.p];
     if (link && code) link += (link.includes("?") ? "&" : "?") + "prefilled_promo_code=" + encodeURIComponent(code);
+    if (link && ref) link += (link.includes("?") ? "&" : "?") + "client_reference_id=" + encodeURIComponent(ref);
     const inPrice = !!el.closest("#price");
     if (open && link) { el.href = link; el.removeAttribute("aria-disabled"); return; }
     if (inPrice) { el.removeAttribute("href"); el.setAttribute("aria-disabled", "true"); el.textContent = soonText; }
@@ -765,12 +786,14 @@ footer nav a:hover{color:var(--ink)}
   }
 
   // ----- 体験版 -----
+  // 英語の LP では英語版の zip（config.js の trialUrlEn・trialUrlMacEn。空なら日本語版と同じ）
+  const trialWin = (U && C.trialUrlEn) || C.trialUrl, trialMac = (U && C.trialUrlMacEn) || C.trialUrlMac;
   document.querySelectorAll(".js-trial").forEach((a) => {
-    if (C.trialUrl) {
-      a.href = C.trialUrl;
-      if (C.trialUrlMac) {   // Mac 版があるときは、すぐ下に Mac 用のリンクを出す
+    if (trialWin) {
+      a.href = trialWin;
+      if (trialMac) {   // Mac 版があるときは、すぐ下に Mac 用のリンクを出す
         const m = document.createElement("a");
-        m.href = C.trialUrlMac; m.target = "_blank"; m.rel = "noopener"; m.className = "btn lg ghost";
+        m.href = trialMac; m.target = "_blank"; m.rel = "noopener"; m.className = "btn lg ghost";
         m.textContent = U ? U.trialMac : "Mac 版をダウンロード"; a.textContent = U ? U.trialWin : "Windows 版をダウンロード";
         m.style.cssText = "margin-top:10px"; a.style.marginRight = "10px";
         a.after(m);

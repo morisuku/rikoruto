@@ -47,14 +47,34 @@ window.LP_CONFIG = {
   },
 
   // 体験版（× 印つき・期限なし）のダウンロード先。空なら「近日公開」
-  trialUrl: "https://drive.google.com/file/d/1jJQcfQntWa_rrycW3m2siVjnRPJykgxM/view?usp=sharing",   // 体験版 = 製品版と同じ zip（Drive「CosMake 配布」、1.1.1）
+  trialUrl: "https://drive.google.com/file/d/1mF4iUwwSzu0D160-jHeOPkPpocspGEcC/view?usp=sharing",   // 体験版 = 製品版と同じ zip（Drive「CosMake 配布」、1.2.0）
 
   // Mac 版の体験版（Mac の配布用ファイルを Drive に置いたら、その共有リンクを入れる。空なら出さない）
-  trialUrlMac: "https://drive.google.com/file/d/141eYnKW_Kt4EXA1_iBK-O-UWeaS7Zety/view?usp=sharing",   // 1.1.1
+  trialUrlMac: "https://drive.google.com/file/d/19hO8L-NP3GNg-Oh_g02yxtJvyN7lKBA6/view?usp=sharing",   // 1.2.0
+
+  // 英語の LP の体験版（英語版の zip を Drive に置いたら、その共有リンクを入れる。空なら上の日本語版のリンクを出す）
+  trialUrlEn: "",      // CosMake_v1.2.0_Windows_EN.zip（Drive に上げたら入れる）
+  trialUrlMacEn: "",   // CosMake_v1.2.0_Mac_EN.zip（同じ）
 
   // 更新履歴（新しい順。[種類, 内容] を並べる。空なら欄ごと隠れる）
   //  英語の LP では dateEn・itemsEn・noteEn を使う（無ければ日本語のまま出る）
   history: [
+    { version: "1.2.0", date: "2026年12月20日",
+      items: [
+        ["Skin", "「化粧」を追加：口紅（濃さ・色・つや）とチーク（濃さ・色・広さ・位置）"],
+        ["Match", "加工してもらった写真から、口紅とチークの濃さ・色も合わせるようにしました"],
+        ["プリセット", "化粧の値も保存・読み込みできます（Premiere と DaVinci Resolve で同じファイルを使えます）"],
+        ["修正", "動物の顔などを人の顔と間違えて解析することがある不具合を直しました"],
+      ],
+      note: "1.1.0 より前の版で［解析］したクリップで化粧を使うときは、もう一度［解析］してください。",
+      dateEn: "Dec 20, 2026",
+      itemsEn: [
+        ["Skin", "New Makeup group: Lipstick (amount, color, gloss) and Blush (amount, color, size, position)"],
+        ["Match", "Now also matches lipstick and blush amount and color from the retouched photo"],
+        ["Presets", "Makeup values are saved and loaded too (the same file works in Premiere and DaVinci Resolve)"],
+        ["Fix", "Fixed analysis sometimes treating an animal's face as a person's face"],
+      ],
+      noteEn: "To use makeup on clips you analyzed with a version earlier than 1.1.0, press [Analyze] again." },
     { version: "1.1.1", date: "2026年12月3日",
       items: [
         ["Mac", "GPU（Metal）で計算するようになり、書き出しが速くなりました（当方の Mac で Face＋Skin が約3倍）"],
