@@ -1,0 +1,74 @@
+// ============================================================
+//  リコルト ストア — 商品一覧
+//  新しい商品を出すときは、この配列に 1 件足すだけでストアに並びます。
+//  （並び順 = ここに書いた順。上に書いたものほど先に出ます）
+//
+//  category : "plugin"（プラグイン） / "template"（テンプレート） /
+//             "material"（素材） / "project"（プロジェクトファイル）
+//  status   : "sale"（販売中） / "soon"（準備中。ボタンが押せない表示になる）
+//  thumb    : { img: "画像のパス", pos: "表示位置（CSS の object-position）" }
+//             または { style: "kit" | "note" | "soon" }（画像なしの図柄）
+//  url      : 商品ページ。サイト内なら "/cosmake/" のように、外部なら https:// から
+//  external : 外部サイト（note など）なら true（新しいタブで開き、↗ が付く）
+//  price    : 表示する値段（文字のまま出ます）。from: true で「〜」が付く
+//  badges   : 価格の上に出る小さな札（「無料体験版あり」など）
+// ============================================================
+window.STORE_PRODUCTS = [
+  {
+    id: "cosmake",
+    category: "plugin",
+    status: "sale",
+    name: "CosMake",
+    kana: "動画の小顔・肌補正エフェクト",
+    desc: "人を撮った動画の顔と肌を、動画のまま整えるエフェクト。輪郭を細くする Face と、肌をなめらかにする Skin。1 回の購入で Premiere Pro と DaVinci Resolve の両方に使えます。",
+    apps: ["Premiere Pro", "DaVinci Resolve"],
+    os: "Windows / Mac",
+    price: { text: "¥9,800", from: true, note: "Face・Skin セット ¥14,800（税込・買い切り）" },
+    badges: ["無料体験版あり"],
+    url: "/cosmake/",
+    thumb: { img: "/cosmake/assets/ba/hero-diner-after.jpg", pos: "50% 28%" },
+  },
+  {
+    id: "editcraft-kit",
+    category: "plugin",
+    status: "sale",
+    name: "Editcraft Kit",
+    kana: "Premiere Pro 編集ツールキット",
+    desc: "無音カット（複数人の会話にも対応）、トランジション配置、モーション＋SE、イージング、mogrt 管理、ズーム演出、修正メモ。編集を速くする 7 つのツールを 1 つのパネルにまとめました。",
+    apps: ["Premiere Pro"],
+    os: "Windows / Mac",
+    price: { text: "¥7,980", note: "税込・買い切り" },
+    badges: ["無料プリセット配布中"],
+    url: "/editcraft-kit/",
+    thumb: { style: "kit" },
+  },
+  {
+    id: "note-templates",
+    category: "template",
+    status: "sale",
+    name: "編集テンプレート",
+    kana: "Premiere Pro / After Effects",
+    desc: "テロップやモーションなど、Premiere Pro・After Effects 向けの編集テンプレートを note で販売しています。制作の効率化にお使いください。",
+    apps: ["Premiere Pro", "After Effects"],
+    os: "",
+    price: { text: "note で販売中", note: "価格は各記事でご確認ください" },
+    badges: [],
+    url: "https://note.com/morisuku",
+    external: true,
+    thumb: { style: "note" },
+  },
+  {
+    id: "materials-soon",
+    category: "project",
+    status: "soon",
+    name: "素材・プロジェクトファイル",
+    kana: "準備中",
+    desc: "リコルトの制作で使っている素材や、編集の組み方がそのまま見られるプロジェクトファイルを、順次こちらで販売していく予定です。",
+    apps: [],
+    os: "",
+    price: { text: "近日公開", note: "" },
+    badges: [],
+    url: "",
+    thumb: { style: "soon" },
+  },
+];
