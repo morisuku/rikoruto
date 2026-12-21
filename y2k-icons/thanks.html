@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ご購入ありがとうございます — Y2K クローム 3D アイコン 132</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/config.js"></script>
+<style>
+  .box { max-width: 640px; margin: 70px auto 90px; background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 44px 40px; text-align: center; }
+  .box h1 { font-size: clamp(24px, 4vw, 32px); margin: 8px 0 12px; }
+  .box p { color: var(--sub); }
+  .spin { width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--line-2); border-top-color: var(--lilac); margin: 10px auto 18px; animation: sp 1s linear infinite; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+  .dl { margin: 26px 0 10px; }
+  .steps-mini { text-align: left; color: var(--sub); margin: 26px auto 0; max-width: 460px; padding-left: 1.3em; }
+  .steps-mini li { margin: 6px 0; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 24px; }
+  .err { color: var(--pink); }
+  @media (max-width: 560px) { .box { padding: 34px 22px; margin: 40px auto 60px; } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon.png" alt=""><span>Y2K CHROME ICONS</span></a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="box">
+    <div id="loading">
+      <div class="spin" aria-hidden="true"></div>
+      <p id="loading-text">ご注文を確認しています…</p>
+    </div>
+
+    <div id="done" hidden>
+      <p class="eyebrow">THANK YOU</p>
+      <h1>ご購入ありがとうございます</h1>
+      <p>Y2K クローム 3D アイコン 132 のダウンロードはこちらです。<br>同じ内容を <b id="mail"></b> にもお送りしました。</p>
+      <div class="dl"><a class="btn btn-primary btn-lg" id="dl" target="_blank" rel="noopener">ダウンロード（Google ドライブ）</a></div>
+      <ol class="steps-mini">
+        <li>ジャンルごとの zip が 7 つあります（合計 約 2.9GB）。必要なものだけでも大丈夫です。</li>
+        <li>zip を解凍し、mov を編集ソフトに読み込んでタイムラインに置くと、背景が透けます。</li>
+        <li>長く使うときは、同じクリップを続けて並べてください。</li>
+      </ol>
+      <p class="note">ダウンロードリンクは、ほかの人と共有しないでください。メールが見つからないときは迷惑メールフォルダもご確認ください。<br>お問い合わせ: <span class="js-contact"></span></p>
+    </div>
+
+    <div id="error" hidden>
+      <h1>確認できませんでした</h1>
+      <p class="err" id="error-msg"></p>
+      <p><a class="btn btn-ghost" id="retry" href="#">もう一度読み込む</a></p>
+      <p class="note">お支払いが済んでいる場合は、購入時のメールにもダウンロードのご案内が届きます。届かないときは、お名前とメールアドレスを添えて <span class="js-contact"></span> までご連絡ください。</p>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap"><nav><a href="./">商品ページ</a><a href="/store/">ストア</a><a href="legal.html#tokusho">特定商取引法に基づく表記</a></nav><p style="width:100%;margin:0">運営: <a href="https://rikoruto.jp/">映像制作リコルト</a></p></div></footer>
+
+<script>
+(function () {
+  const C = window.LP_CONFIG || {};
+  const $ = (id) => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  const session = (q.get("session_id") || "").trim();
+  // 手元の確認用: localhost で開いたときだけ ?api= で窓口を差し替えられる（小顔エフェクト/license-gas/mock.mjs）
+  const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const api = local && q.get("api") ? q.get("api") : C.claimUrl;
+
+  document.querySelectorAll(".js-contact").forEach((el) => {
+    if (C.contactEmail) el.innerHTML = '<a href="mailto:' + C.contactEmail + '">' + C.contactEmail + "</a>";
+  });
+
+  const MESSAGES = {
+    no_session: "注文番号が見つかりません。ダウンロードのご案内は、購入時のメールでご確認ください。",
+    bad_session: "注文番号の形式が正しくありません。",
+    not_found: "注文が見つかりませんでした。",
+    unpaid: "お支払いがまだ完了していません。完了後にもう一度読み込んでください。",
+    other_product: "この注文は、このアイコンパックの購入ではないようです。",
+    busy: "混み合っています。少し待ってから、もう一度読み込んでください。",
+    network: "確認の窓口に接続できませんでした。インターネット接続を確認して、もう一度読み込んでください。",
+    config: "確認の窓口がまだ設定されていません（config.js の claimUrl）。",
+  };
+  function fail(code) {
+    $("loading").hidden = true;
+    $("error").hidden = false;
+    $("error-msg").textContent = MESSAGES[code] || "エラーが発生しました（" + code + "）。";
+  }
+  function show(r) {
+    if (r.product !== "icons") return fail("other_product");
+    $("loading").hidden = true;
+    $("done").hidden = false;
+    $("mail").textContent = r.email || "購入時のメールアドレス";
+    if (r.downloadUrl) $("dl").href = r.downloadUrl;
+    else { $("dl").removeAttribute("href"); $("dl").textContent = "メールのリンクからダウンロードしてください"; $("dl").classList.add("is-off"); }
+    // ブラウザの履歴やブックマークに注文番号つきの URL を残さない
+    history.replaceState(null, "", location.pathname);
+  }
+  $("retry").href = location.href;
+
+  if (!api) return fail("config");
+  if (!session) return fail("no_session");
+
+  const url = api + (api.includes("?") ? "&" : "?") + "action=claim&session=" + encodeURIComponent(session);
+  // 一時的な通信エラーや混雑のときは、少し待って最大 3 回まで。Apps Script は 2〜15 秒かかるので 1 回 25 秒で打ち切る
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const getJson = (u, ms) => {
+    const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctl && setTimeout(() => ctl.abort(), ms);
+    return fetch(u, { cache: "no-store", signal: ctl && ctl.signal }).then((res) => res.json()).finally(() => timer && clearTimeout(timer));
+  };
+  (async () => {
+    let last = "network";
+    for (let i = 0; i < 3; i++) {
+      if (i) { $("loading-text").textContent = "ご注文を確認しています…（再試行 " + i + "/2）"; await wait(1500 * i); }
+      try {
+        const r = await getJson(url + "&try=" + i, 25000);
+        if (r.ok) return show(r);
+        last = r.code;
+        if (r.code !== "busy" && r.code !== "server") break;
+      } catch (e) { last = "network"; }
+    }
+    fail(last);
+  })();
+})();
+</script>
+</body>
+</html>
