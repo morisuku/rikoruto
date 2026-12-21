@@ -26,7 +26,7 @@ window.STORE_PRODUCTS = [
     price: { text: "¥9,800", from: true, note: "Face・Skin セット ¥14,800（税込・買い切り）" },
     badges: ["無料体験版あり"],
     url: "/cosmake/",
-    thumb: { img: "/cosmake/assets/ba/hero-diner-after.jpg", pos: "50% 28%" },
+    thumb: { img: "/store/assets/cosmake-before-after.jpg", pos: "50% 50%" },  // 左が補正前・右が補正後
   },
   {
     id: "editcraft-kit",
@@ -51,7 +51,7 @@ window.STORE_PRODUCTS = [
     desc: "テロップやモーションなど、Premiere Pro・After Effects 向けの編集テンプレートを note で販売しています。制作の効率化にお使いください。",
     apps: ["Premiere Pro", "After Effects"],
     os: "",
-    price: { text: "note で販売中", note: "価格は各記事でご確認ください" },
+    price: { text: "¥500", from: true, note: "note で販売中（価格は各テンプレートの記事でご確認ください）" },
     badges: [],
     url: "https://note.com/morisuku",
     external: true,
