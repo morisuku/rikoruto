@@ -168,11 +168,19 @@ a { color: inherit; text-decoration: none; }
 .nav-links a:hover::after { transform: scaleX(1); }
 .nav-links .mobile-cta { display: none; }
 .logo .word, .logo .word-jp { white-space: nowrap; }
+.header .logo { flex-shrink: 0; }
 /* メニューに STORE を足して 7 項目になったので、PC の狭めの幅では間隔を詰める */
 @media (max-width: 1120px) and (min-width: 861px) {
   .nav { gap: 22px; }
   .nav-links { gap: 20px; }
   .nav-links a { letter-spacing: 0.12em; }
+}
+@media (max-width: 1060px) and (min-width: 861px) {
+  .header .wrap { gap: 16px; }
+  .nav { gap: 16px; }
+  .nav-links { gap: 14px; }
+  .nav-links a { font-size: 12px; letter-spacing: 0.06em; }
+  .nav > .btn { padding: 11px 14px; }
 }
 
 .nav-toggle {
@@ -363,7 +371,7 @@ a { color: inherit; text-decoration: none; }
 .socials a:hover svg { fill: #fff; }
 
 /* ---------- Media / 運営サービス ---------- */
-.media-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(18px, 2.4vw, 28px); } /* 4枚（制作プラグインを追加）なので 2×2 */
+.media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.4vw, 28px); } /* スタジオ・YouTube・ストアの 3 枚を 1 行に（note のテンプレートはストアの中にまとめた） */
 .media-card {
   display: flex; flex-direction: column; gap: 18px;
   background: var(--white); border: 1px solid var(--line); border-radius: var(--r);
