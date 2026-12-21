@@ -240,7 +240,7 @@
         <div class="product-foot">
           ${badges ? `<div class="product-badges">${badges}</div>` : ''}
           <div class="product-price"><span class="p${isYen ? '' : ' jp'}">${esc(price.text)}</span>${price.from ? '<span class="from">〜</span>' : ''}${go}</div>
-          ${price.note ? `<p class="product-note">${esc(price.note)}</p>` : ''}
+          <p class="product-note">${esc(price.note)}</p>${/* 空でも置く（金額の線の高さをカードどうしで揃えるため） */ ''}
         </div>
       </div>
     </${tag}>`;

@@ -81,13 +81,18 @@ a.product:hover .product-thumb img { transform: scale(1.04); }
 .product-foot { margin-top: auto; padding-top: 22px; }
 .product-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .product-badges span { font-size: 11px; font-weight: 700; color: #1f6b4a; background: #eaf5ef; border-radius: 2px; padding: 3px 8px; letter-spacing: 0.04em; }
-.product-price { display: flex; align-items: baseline; gap: 4px; padding-top: 16px; border-top: 1px solid var(--line); }
+.product-price { display: flex; align-items: baseline; gap: 4px; padding-top: 16px; border-top: 1px solid var(--line); line-height: 32px; height: 49px; } /* 行の高さを固定して、「近日公開」など文字の大きさが違っても線の位置がずれないようにする */
 .product-price .p { font-family: var(--font-en); font-weight: 500; font-size: 22px; color: var(--ink); letter-spacing: 0.01em; }
 .product-price .p.jp { font-family: var(--font-jp); font-size: 16px; font-weight: 700; }
 .product-price .from { font-size: 13px; color: var(--ink); }
 .product-price .go { margin-left: auto; font-size: 13px; color: var(--ink); white-space: nowrap; transition: transform .25s ease; }
 a.product:hover .product-price .go { transform: translateX(4px); }
 .product-note { margin: 6px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.7; }
+/* 横に並ぶカードどうしで、金額の上の線の高さを揃える。
+   カードの下端から数えて位置が決まるので、金額の下の説明文はどのカードも 2 行分の高さをとる */
+@media (min-width: 601px) {
+  .product-note { min-height: calc(1.7em * 2); }
+}
 .is-soon .product-price .p { color: var(--muted); }
 
 .store-empty { grid-column: 1 / -1; text-align: center; padding: 48px 20px; color: var(--muted); font-size: 14px; border: 1px dashed var(--line-2); border-radius: var(--r); }

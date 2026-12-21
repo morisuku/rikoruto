@@ -51,7 +51,7 @@ window.STORE_PRODUCTS = [
     desc: "テロップやモーションなど、Premiere Pro・After Effects 向けの編集テンプレートを note で販売しています。制作の効率化にお使いください。",
     apps: ["Premiere Pro", "After Effects"],
     os: "",
-    price: { text: "¥500", from: true, note: "note で販売中（価格は各テンプレートの記事でご確認ください）" },
+    price: { text: "¥500", from: true, note: "note で販売中（価格は各記事に記載）" },
     badges: [],
     url: "https://note.com/morisuku",
     external: true,
