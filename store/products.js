@@ -3,7 +3,7 @@
 //  新しい商品を出すときは、この配列に 1 件足すだけでストアに並びます。
 //  （並び順 = ここに書いた順。上に書いたものほど先に出ます）
 //
-//  category : "plugin"（プラグイン） / "template"（テンプレート） /
+//  category : "plugin"（プラグイン） / "app"（アプリ） / "template"（テンプレート） /
 //             "material"（素材） / "project"（プロジェクトファイル）
 //  status   : "sale"（販売中） / "soon"（準備中。ボタンが押せない表示になる）
 //  thumb    : { img: "画像のパス", pos: "表示位置（CSS の object-position）" }
@@ -41,6 +41,20 @@ window.STORE_PRODUCTS = [
     badges: ["無料プリセット配布中"],
     url: "/editcraft-kit/",
     thumb: { style: "kit" },
+  },
+  {
+    id: "drop-disc",
+    category: "app",
+    status: "sale",
+    name: "Drop Disc",
+    kana: "ブルーレイ・DVD 作成アプリ",
+    desc: "動画を 1 本入れてボタンを押すだけ。プレーヤーに入れたらそのまま再生が始まる、メニューなしのディスクを作れます。焼いたあとの読み直し確認と、ナイトモード付き。",
+    apps: [],
+    os: "Windows 10 / 11",
+    price: { text: "¥3,980", note: "発売記念 ¥2,980・税込・買い切り" },  // 発売したら「発売記念 ¥2,980（1/18 まで）…」に
+    badges: ["近日発売"],  // 発売したら [] に
+    url: "/drop-disc/",
+    thumb: { img: "/store/assets/drop-disc.jpg", pos: "50% 50%" },
   },
   {
     id: "y2k-icons",

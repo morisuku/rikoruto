@@ -1,0 +1,27 @@
+// ============================================================
+//  Drop Disc — LP 設定
+//  表示の確認は URL に ?now=2027-01-19T00:01 のように付けると、その時刻の表示になります。
+// ============================================================
+window.LP_CONFIG = {
+  // 販売中なら true。false のあいだは購入ボタンが「準備中」、札が「近日発売」になる
+  // 発売するとき: 1) Stripe の Payment Link を有効に戻す（今は停止中） 2) ここを true にする
+  //               3) store/products.js の drop-disc の札と注記を直す
+  // 発売記念の期限を延ばすときは、saleEnd・ページの日付・Stripe のクーポンを合わせて直す
+  onSale: false,
+
+  // 発売記念価格の終了日時（日本時間）。過ぎると自動で通常価格の表示に戻る
+  // ※ Stripe のプロモーションコード（promoCode）は、この 1 分後（1/19 0:00）まで有効
+  saleEnd: "2027-01-18T23:59:00+09:00",
+
+  price: { sale: 2980, regular: 3980 },
+
+  // Stripe の Payment Link（通常価格 ¥3,980 の 1 本。プロモーションコード可・税の自動徴収なし）
+  // 2026-12-23 作成: 商品 prod_VrTInvmOIoZZW4、Payment Link plink_1UpkLxDmTurrB9ZuMU4ZEN8X（支払い後は thanks.html へ）
+  //   クーポン ¥1,000 引き・この商品だけ・2027/1/19 0:00 まで、コード DROPLAUNCH
+  stripe: { link: "https://buy.stripe.com/aFa8wP3f5bNNcUE7Mi3cc09", promoCode: "DROPLAUNCH" },
+
+  // 購入後ページが注文を確かめに行く窓口（CosMake・アイコンパックと同じ Google Apps Script）
+  claimUrl: "https://script.google.com/macros/s/AKfycbz8M6UT_nZiKIfpHykVNuUXeMxsKam35vJ5Fik0o5xfXhnUNMlyHGnd_KYgGeyu3iOM/exec",
+
+  contactEmail: "info@rikoruto.jp",
+};
