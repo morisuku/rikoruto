@@ -234,7 +234,8 @@ a { color: inherit; text-decoration: none; }
 .hero-sub { margin: 26px 0 0; max-width: 26em; color: var(--ink-2); font-size: clamp(14px, 1.5vw, 16px); line-height: 2; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
 .hero-shot { position: relative; min-height: 320px; }
-.hero-shot image-slot { width: 100%; height: 100%; display: block; }
+/* 枠いっぱいに切り抜いて見せる写真（枠のほうに position: relative が要る） */
+.cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: rgba(0,0,0,.04); }
 
 .hero-strip {
   display: grid;
@@ -242,7 +243,6 @@ a { color: inherit; text-decoration: none; }
   gap: 0;
 }
 .hero-strip .cell { position: relative; aspect-ratio: 1 / 0.82; }
-.hero-strip image-slot { width: 100%; height: 100%; display: block; }
 
 /* ---------- Stats ---------- */
 .stats { background: var(--paper); border-top: 1px solid var(--line); }
@@ -283,7 +283,6 @@ a { color: inherit; text-decoration: none; }
   position: relative; aspect-ratio: 4 / 3; overflow: hidden;
   background: var(--paper-2); border-radius: var(--r); cursor: pointer;
 }
-.work-media image-slot { width: 100%; height: 100%; }
 .work-media .yt-thumb { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 .work:hover .yt-thumb { transform: scale(1.05); }
 .work-media.yt .yt-play {
@@ -341,8 +340,7 @@ a { color: inherit; text-decoration: none; }
   gap: 12px;
   padding: 0 12px;
 }
-.photo-cell { overflow: hidden; border-radius: 2px; }
-.photo-cell image-slot { width: 100%; height: 100%; display: block; }
+.photo-cell { position: relative; overflow: hidden; border-radius: 12px; }
 .photo-cell.tall { grid-row: span 2; }
 .photo-cell.wide { grid-column: span 3; grid-row: span 2; }
 
@@ -354,7 +352,6 @@ a { color: inherit; text-decoration: none; }
   padding: clamp(34px, 5vw, 64px);
 }
 .profile-photo { position: relative; width: 300px; max-width: 100%; aspect-ratio: 1; }
-.profile-photo image-slot { width: 100%; height: 100%; display: block; }
 .profile-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
 .profile .creator-en { font-family: var(--font-en); font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 12px; }
 .profile h3 { font-size: clamp(22px, 3vw, 29px); font-weight: 700; color: var(--ink); margin: 0; letter-spacing: 0.04em; }
@@ -517,6 +514,7 @@ a { color: inherit; text-decoration: none; }
   .works-grid { grid-template-columns: 1fr 1fr; gap: 18px 14px; }
   .work-body h3 { font-size: 14px; }
   .photo-grid { grid-template-columns: repeat(2, 1fr); }
+  .photo-cell.wide { grid-column: span 2; } /* 3 マス分のままだと 3 列目（幅 0）ができて、写真が 3 枚見えなくなる */
   .flow { grid-template-columns: repeat(2, 1fr); }
   .footer-top { grid-template-columns: 1fr; gap: 34px; }
   .field-row { grid-template-columns: 1fr; gap: 0; }
