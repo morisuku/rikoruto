@@ -12,13 +12,18 @@
 <meta property="og:title" content="ストア｜映像制作リコルト" />
 <meta property="og:description" content="Premiere Pro・DaVinci Resolve のプラグインや、編集テンプレート・素材を販売しています。" />
 <meta property="og:url" content="https://rikoruto.jp/store/" />
-<meta property="og:image" content="https://rikoruto.jp/images/gallery/02.jpg" />
+<meta property="og:image" content="https://rikoruto.jp/store/assets/ogp.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/css/styles.css" />
-<link rel="stylesheet" href="/store/store.css" />
+<link rel="stylesheet" href="/css/styles.css?v=20261224" />
+<link rel="stylesheet" href="/store/store.css?v=20261224" />
 <script src="/store/products.js"></script>
 </head>
 <body>
@@ -27,7 +32,7 @@
 <header class="header" id="header">
   <div class="wrap">
     <a href="/" class="logo" aria-label="リコルト ホーム">
-      <img src="/images/logo.png" class="logo-mark" alt="映像制作 リコルト" />
+      <img src="/images/logo-150.webp" class="logo-mark" alt="映像制作 リコルト" />
       <span class="logo-tx">
         <span class="word">映像制作リコルト</span>
         <span class="word-jp">写真撮影・映像制作</span>
@@ -142,7 +147,7 @@
     <div class="footer-top">
       <div>
         <a href="/" class="logo">
-          <img src="/images/logo.png" class="logo-mark" alt="リコルト" />
+          <img src="/images/logo-150.webp" class="logo-mark" alt="リコルト" />
           <span class="logo-tx"><span class="word">映像制作リコルト</span><span class="word-jp">写真撮影・映像制作</span></span>
         </a>
         <p class="f-desc">香川県を拠点に、動画編集・映像制作・写真撮影を行うリコルト。制作で培ったツールや素材をストアで販売しています。</p>
@@ -230,7 +235,9 @@
     const attrs = soon ? '' : ` href="${esc(p.url)}"${p.external ? ' target="_blank" rel="noopener"' : ''}`;
     const apps = (p.apps || []).map((a) => `<li>${esc(a)}</li>`).join('') + (p.os ? `<li class="os">${esc(p.os)}</li>` : '');
     const badges = (p.badges || []).map((b) => `<span>${esc(b)}</span>`).join('');
-    const price = p.price || {};
+    const regular = p.price || {};
+    const onSale = regular.sale && Date.now() < Date.parse(regular.sale.until); // 期間を過ぎたら自動で通常価格に戻る
+    const price = onSale ? { ...regular, ...regular.sale } : regular;
     const isYen = /^¥/.test(price.text || '');
     const go = soon ? '' : `<span class="go">${p.external ? 'note で見る ↗' : '詳しく見る →'}</span>`;
     return `<${tag} class="product${soon ? ' is-soon' : ''}"${attrs}>
@@ -242,7 +249,7 @@
         ${apps ? `<ul class="product-apps">${apps}</ul>` : ''}
         <div class="product-foot">
           ${badges ? `<div class="product-badges">${badges}</div>` : ''}
-          <div class="product-price"><span class="p${isYen ? '' : ' jp'}">${esc(price.text)}</span>${price.from ? '<span class="from">〜</span>' : ''}${go}</div>
+          <div class="product-price"><span class="p${isYen ? '' : ' jp'}">${esc(price.text)}</span>${price.from ? '<span class="from">〜</span>' : ''}${onSale ? `<s class="was">${esc(regular.text)}</s>` : ''}${go}</div>
           <p class="product-note">${esc(price.note)}</p>${/* 空でも置く（金額の線の高さをカードどうしで揃えるため） */ ''}
         </div>
       </div>

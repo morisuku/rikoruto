@@ -11,6 +11,8 @@
 //  url      : 商品ページ。サイト内なら "/cosmake/" のように、外部なら https:// から
 //  external : 外部サイト（note など）なら true（新しいタブで開き、↗ が付く）
 //  price    : 表示する値段（文字のまま出ます）。from: true で「〜」が付く
+//             期間限定の値段は sale: { text, until（終わる日時・日本時間）, note } を足す。
+//             期間中は sale の値段が大きく、text の値段が線で消した形で並び、期限を過ぎると自動で text だけに戻る
 //  badges   : 価格の上に出る小さな札（「無料体験版あり」など）
 // ============================================================
 window.STORE_PRODUCTS = [
@@ -51,7 +53,7 @@ window.STORE_PRODUCTS = [
     desc: "動画を 1 本入れてボタンを押すだけ。プレーヤーに入れたらそのまま再生が始まる、メニューなしのディスクを作れます。焼いたあとの読み直し確認と、ナイトモード付き。",
     apps: [],
     os: "Windows 10 / 11",
-    price: { text: "¥3,980", note: "発売記念 ¥2,980・税込・買い切り" },  // 発売したら「発売記念 ¥2,980（1/18 まで）…」に
+    price: { text: "¥3,980", note: "発売記念 ¥2,980・税込・買い切り" },  // 発売したら y2k-icons と同じ sale の形に
     badges: ["近日発売"],  // 発売したら [] に
     url: "/drop-disc/",
     thumb: { img: "/store/assets/drop-disc.jpg", pos: "50% 50%" },
@@ -65,7 +67,10 @@ window.STORE_PRODUCTS = [
     desc: "背景が透ける、動く 3D クロームアイコン 132 個。サムネイル・ショート・解説動画に置くだけ。透過 ProRes 4444（1080×1080）と透過 PNG 付き。",
     apps: ["Premiere Pro", "After Effects", "DaVinci Resolve"],
     os: "Windows / Mac",
-    price: { text: "¥3,980", note: "発売記念 ¥2,980（1/18 まで）・税込・買い切り" },
+    price: {
+      text: "¥3,980", note: "税込・買い切り",
+      sale: { text: "¥2,980", until: "2027-01-18T23:59:00+09:00", note: "発売記念価格（1/18 まで）・税込・買い切り" },  // 期限は /y2k-icons/ の saleEnd と同じ
+    },
     badges: ["無料お試し 5 個"],
     url: "/y2k-icons/",
     thumb: { img: "/store/assets/y2k-icons.jpg", pos: "50% 50%" },
