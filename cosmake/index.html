@@ -3,8 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- 発売するまで検索に出さない。発売時にこの 1 行を消す -->
-<meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="assets/icon/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="assets/icon/cosmake-icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
@@ -14,6 +12,12 @@
 <meta property="og:description" content="顔を解析してコマごとに追いかける、Premiere・DaVinci Resolve 用の小顔・肌補正エフェクト。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rikoruto.jp/cosmake/">
+<meta property="og:image" content="https://rikoruto.jp/cosmake/assets/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CosMake の補正前と補正後の比較">
+<meta property="og:site_name" content="映像制作リコルト">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://rikoruto.jp/cosmake/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -703,7 +707,6 @@ footer nav a:hover{color:var(--ink)}
   // 発売前は false。openAt（発売の日時）を過ぎると自動で発売後の表示になる（2026-11-23〜）。
   // localhost では ?open=1 か ?now=2026-11-27 で発売後の見た目を確かめられる
   const open = !!C.open || !!(C.openAt && now >= new Date(C.openAt)) || (local && q.get("open") === "1");
-  if (open) { const r = document.querySelector('meta[name="robots"]'); if (r) r.remove(); }   // 発売後は検索に出す
 
   // ----- 発売記念価格 -----
   // "before" = 発売前・セール前（予告として出す） / "on" = セール中 / "" = なし・終わった
