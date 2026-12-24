@@ -107,7 +107,10 @@ section.alt { background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rg
 .incl li::before { content: "✓"; position: absolute; left: 0; color: var(--mint); font-weight: 700; }
 .fine { color: var(--muted); font-size: 12.5px; margin: 16px 0 0; }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 46px; }
-.step { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px 24px; }
+.step { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.step > div { padding: 18px 24px 24px; }
+.step img { width: 100%; height: auto; background: #151719; border-bottom: 1px solid var(--line); }
+.step img.fade { -webkit-mask-image: linear-gradient(90deg, #000 78%, rgba(0, 0, 0, 0.08)); mask-image: linear-gradient(90deg, #000 78%, rgba(0, 0, 0, 0.08)); }
 .step .n { font-family: var(--font-en); font-size: 12px; letter-spacing: .2em; color: var(--lilac); }
 .step h3 { margin: 6px 0 6px; font-size: 17px; }
 .step p { margin: 0; color: var(--sub); font-size: 14px; }
@@ -139,11 +142,32 @@ footer a:hover { color: var(--ink); }
 .mode button { font-family: var(--font); font-size: 13px; font-weight: 700; color: var(--sub); background: transparent; border: 1px solid var(--line-2); border-radius: 999px; padding: 8px 18px; cursor: pointer; }
 .mode button[aria-pressed="true"] { background: var(--ink); color: #15181a; border-color: transparent; }
 .later { color: var(--sub); font-size: 13.5px; }
+.news { color: var(--sub); font-size: 14px; margin: 12px 0 0; }
+.news a { color: var(--pink); font-weight: 700; }
 .steps.top0 { margin-top: 0; }
 .feats { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 56px; }
 .feats div { border-top: 1px solid var(--line); padding: 24px 0; }
 .feats h3 { margin: 0 0 6px; font-size: 18px; }
 .feats p { margin: 0; color: var(--sub); font-size: 15px; }
 @media (max-width: 760px) { .feats { grid-template-columns: 1fr; } }
+
+/* ---------- ディスクごとの表（せまい画面では1枚ずつのカードになる） ---------- */
+.discs { width: 100%; border-collapse: collapse; font-size: 15px; }
+.discs th, .discs td { text-align: left; padding: 16px 14px; border-bottom: 1px solid var(--line); font-weight: 400; }
+.discs thead th { color: var(--sub); font-size: 13.5px; font-weight: 500; }
+.discs tbody th { white-space: nowrap; }
+.discs [data-t] { color: var(--muted); }
+.discs [data-t].ok { color: var(--mint); font-weight: 700; }
+.note { color: var(--sub); font-size: 13.5px; margin: 14px 0 0; }
+.note + .note { margin-top: 4px; }
+@media (max-width: 760px) {
+  .discs, .discs tbody, .discs tr, .discs th, .discs td { display: block; }
+  .discs thead { display: none; }
+  .discs tr { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 20px; margin-bottom: 14px; }
+  .discs tbody th { font-size: 17px; padding: 4px 0 8px; border: 0; }
+  .discs td { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border: 0; border-top: 1px solid var(--line); text-align: right; }
+  .discs td::before { content: attr(data-l); color: var(--sub); font-size: 13.5px; text-align: left; }
+}
+.specs a, .faq p a, .note a { color: var(--pink); }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
 [hidden] { display: none !important; }

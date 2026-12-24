@@ -53,10 +53,11 @@
         </div>
       </div>
       <p class="later js-sale-only"><span class="js-later">発売記念価格です。通常は ¥3,980 になります。</span></p>
+      <p class="news js-presale" hidden>発売は <a class="js-news" target="_blank" rel="noopener">X（@morisuku_kazi）</a>でお知らせします。</p>
     </div>
     <figure class="shot">
-      <img id="shotDark" src="assets/app-dark.png" width="904" height="781" alt="Drop Disc の画面（ナイトモード）。動画を変換しているところ">
-      <img id="shotLight" src="assets/app-light.png" width="904" height="781" alt="Drop Disc の画面（ライトモード）。焼く準備ができたところ" hidden>
+      <img id="shotDark" src="assets/app-dark.webp" width="904" height="811" alt="Drop Disc の画面（ナイトモード）。動画を入れて、焼く準備ができたところ">
+      <img id="shotLight" src="assets/app-light.webp" width="904" height="811" loading="lazy" alt="Drop Disc の画面（ライトモード）。動画を入れて、焼く準備ができたところ" hidden>
       <div class="mode" id="mode" role="group" aria-label="画面の配色を見比べる">
         <button type="button" data-m="dark" aria-pressed="true">ナイトモード</button>
         <button type="button" data-m="light" aria-pressed="false">ライトモード</button>
@@ -69,9 +70,9 @@
   <div class="wrap">
     <div class="sec-head center"><h2>使い方は、3 つだけ</h2></div>
     <div class="steps top0">
-      <div class="step"><span class="n">1</span><h3>動画をドロップ</h3><p>mp4・mov などの完成した動画を 1 本、画面に入れます。</p></div>
-      <div class="step"><span class="n">2</span><h3>ディスクを選ぶ</h3><p>ブルーレイか DVD を選びます。使う容量の見込みが帯で出ます。</p></div>
-      <div class="step"><span class="n">3</span><h3>「ディスクに焼く」</h3><p>変換から書き込み、焼いたあとの確認まで続けて進みます。</p></div>
+      <div class="step"><img src="assets/step1.webp" width="420" height="160" loading="lazy" alt="「ここに動画をドロップ」と書かれた画面"><div><span class="n">1</span><h3>動画をドロップ</h3><p>mp4・mov などの完成した動画を 1 本、画面に入れます。</p></div></div>
+      <div class="step"><img class="fade" src="assets/step2.webp" width="420" height="160" loading="lazy" alt="ディスクの種類と、使う容量の見込み、入っているディスクが出ている画面"><div><span class="n">2</span><h3>ディスクを確かめる</h3><p>ブルーレイか DVD かは、入っているディスクに合わせて自動で選ばれます。</p></div></div>
+      <div class="step"><img class="fade" src="assets/step3.webp" width="420" height="160" loading="lazy" alt="変換・仕上げ・書き込み・確認が終わり、「完了しました」と出ている画面"><div><span class="n">3</span><h3>「ディスクに焼く」</h3><p>変換から書き込み、焼いたあとの確認まで続けて進みます。</p></div></div>
     </div>
   </div>
 </section>
@@ -81,8 +82,10 @@
     <div class="sec-head"><h2>できること</h2></div>
     <div class="feats">
       <div><h3>規格の上限に近い画質で変換</h3><p>ブルーレイは 1920×1080・最大 40Mbps、音声は無圧縮のリニア PCM。DVD は規格の上限の 720×480 で作ります。長い動画は、ディスクに収まるように調整します。</p></div>
+      <div><h3>ディスクの間違いは、焼く前にお知らせ</h3><p>種類や容量が合わないディスクが入っていたら、時間のかかる変換を始める前に止めて、選び直し方を出します。</p></div>
       <div><h3>焼いたあとに読み直して確認</h3><p>ディスクを全部読み直し、元のデータと同じかを確かめます。人に渡すディスクに向いた機能です（オフにもできます）。</p></div>
       <div><h3>もう 1 枚は、変換なしで</h3><p>ディスクの中身を ISO ファイルとして残すので、同じものを何枚でも焼けます。書き込みに失敗しても、変換からやり直す必要はありません。</p></div>
+      <div><h3>ディスクに名前を付けられる</h3><p>PC に入れたときに出る名前です。「第 3 回 発表会」のように、日本語で付けられます。</p></div>
       <div><h3>ドライブがなくても ISO だけ作れる</h3><p>書き込みは別の PC で行う、という使い方もできます。</p></div>
       <div><h3>書き込み速度を選べる</h3><p>急ぐときは「最速」、大事な 1 枚には「安定重視」を選べます。</p></div>
       <div><h3>ナイトモード</h3><p>右上のボタンで切り替え。暗い編集室でもまぶしくありません。</p></div>
@@ -90,9 +93,26 @@
   </div>
 </section>
 
+<section id="disc" class="alt">
+  <div class="wrap">
+    <div class="sec-head"><h2>ディスクごとの長さと画質</h2><p>長い動画は、ディスクに収まるように画質を自動で下げます。</p></div>
+    <table class="discs">
+      <thead><tr><th scope="col">ディスク</th><th scope="col">映像の大きさ</th><th scope="col">いちばん高い画質で入る長さ</th><th scope="col">2 時間の動画を入れると</th><th scope="col">実物での確認</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">BD-R <b>25GB</b></th><td data-l="映像の大きさ">1920×1080</td><td data-l="いちばん高い画質で入る長さ">約 70 分</td><td data-l="2 時間の動画">平均 約 22Mbps</td><td data-l="実物での確認" data-t="bd25">確認中</td></tr>
+        <tr><th scope="row">BD-R DL <b>50GB</b></th><td data-l="映像の大きさ">1920×1080</td><td data-l="いちばん高い画質で入る長さ">約 140 分</td><td data-l="2 時間の動画">いちばん高い画質のまま</td><td data-l="実物での確認" data-t="bd50">確認中</td></tr>
+        <tr><th scope="row">DVD-R <b>4.7GB</b></th><td data-l="映像の大きさ">720×480</td><td data-l="いちばん高い画質で入る長さ">約 70 分</td><td data-l="2 時間の動画">平均 約 4.4Mbps</td><td data-l="実物での確認" data-t="dvd5">確認中</td></tr>
+        <tr><th scope="row">DVD-R DL <b>8.5GB</b></th><td data-l="映像の大きさ">720×480</td><td data-l="いちばん高い画質で入る長さ">約 125 分</td><td data-l="2 時間の動画">いちばん高い画質のまま</td><td data-l="実物での確認" data-t="dvd9">確認中</td></tr>
+      </tbody>
+    </table>
+    <p class="note">「いちばん高い画質」は、ブルーレイが最大 40Mbps、DVD が平均 8Mbps です。</p>
+    <p class="note">「実物での確認」は、そのディスクに焼いて、家庭用プレーヤーで再生できたかどうかです。<span class="js-presale" hidden>発売に向けて確認を進めていて、終わったものから「確認済み」に変わります。</span></p>
+  </div>
+</section>
+
 <section class="alt">
   <div class="wrap">
-    <div class="sec-head center"><h2>向いている使い方、向いていない使い方</h2></div>
+    <div class="sec-head center"><h2><span class="nb">向いている使い方、</span><span class="nb">向いていない使い方</span></h2></div>
     <div class="lic">
       <div class="ok">
         <h3>○ 向いています</h3>
@@ -119,12 +139,12 @@
   <div class="wrap" style="max-width:820px">
     <div class="sec-head"><h2>動作環境</h2><p>ご購入の前にお確かめください。</p></div>
     <table class="specs">
-      <tr><th>OS</th><td>Windows 11、または Windows 10（バージョン 1903 以降）の 64 ビット版<br>Mac では使えません。</td></tr>
+      <tr><th>OS</th><td>Windows 11、または Windows 10（バージョン 1903 以降）の 64 ビット版<br>Mac では使えません。<br>「スマート アプリ コントロール」がオンの PC では、開けないことがあります（<a href="#sac">確かめ方</a>）。</td></tr>
       <tr><th>ドライブ</th><td>作りたいディスクに書き込めるドライブ<br>ブルーレイを焼くには、ブルーレイに<b>書き込める</b>ドライブが必要です（DVD 用や、再生だけのドライブでは焼けません）。</td></tr>
-      <tr><th>ディスク</th><td>BD-R 25GB・50GB、DVD-R 4.7GB・8.5GB</td></tr>
-      <tr><th>入れられる動画</th><td>mp4・mov・m4v・mts・m2ts・mkv・avi・mxf</td></tr>
+      <tr><th>ディスク</th><td>BD-R 25GB・50GB、DVD-R 4.7GB・8.5GB（<a href="#disc">長さの目安と確認状況</a>）</td></tr>
+      <tr><th>入れられる動画</th><td>mp4・mov・m4v・mts・m2ts・mkv・avi・mxf<br>左と右が別々の 2 本に分かれた音声は、ステレオにまとめて入れます。ステレオが 2 本以上あるときは、1 本目だけが入ります。</td></tr>
       <tr><th>保存先の空き容量</th><td>作るディスクの容量の約 2 倍</td></tr>
-      <tr><th>インターネット</th><td>最初の準備で 1 回だけ必要です。動画の変換に使う無料ソフト ffmpeg（約 120MB）を、アプリのボタンから配布元より入れます。</td></tr>
+      <tr><th>インターネット</th><td>最初の準備で 1 回だけ必要です。動画の変換に使う無料ソフト ffmpeg（約 120MB）を、アプリのボタンから配布元より入れます。<br>そのあとは、つながっていなくても使えます（つながっていれば、開いたときに新しい版がないかを確かめます）。</td></tr>
       <tr><th>ダウンロード</th><td>ZIP ファイル（約 9MB）。展開して開くだけで、インストールは要りません。</td></tr>
     </table>
   </div>
@@ -132,7 +152,7 @@
 
 <section id="price" class="alt">
   <div class="wrap">
-    <div class="sec-head center"><h2>買い切り。月額はありません。</h2></div>
+    <div class="sec-head center"><h2><span class="nb">買い切り。</span><span class="nb">月額はありません。</span></h2></div>
     <div class="price-card">
       <span class="badge ribbon js-sale-only"><i></i><span class="js-badge">近日発売</span></span>
       <h3>Drop Disc</h3>
@@ -145,6 +165,7 @@
         <li>仕事で納品するディスクにも使えます</li>
       </ul>
       <div><a class="btn btn-primary btn-lg js-buy" href="#">購入する</a></div>
+      <p class="news js-presale" hidden>発売は <a class="js-news" target="_blank" rel="noopener">X（@morisuku_kazi）</a>でお知らせします。</p>
       <p class="fine">決済は Stripe の画面で行います。支払いが終わるとすぐに、ダウンロードのご案内を表示します（同じ内容をメールでもお送りします）。デジタル商品のため、購入後の返品・返金はお受けしていません。<a href="#spec">動作環境</a>をお確かめのうえご購入ください。</p>
     </div>
   </div>
@@ -156,8 +177,9 @@
     <div class="faq">
       <details><summary>作ったディスクは、どのプレーヤーでも再生できますか？</summary><p>ブルーレイは BDMV、DVD は DVD-Video という、家庭用プレーヤー向けの形式で作ります。BD-R・DVD-R の再生に対応した機種でお使いください。機種やディスクとの相性があるため、すべてのプレーヤーでの再生は保証できません。大事な上映の前には、使うプレーヤーで一度お試しください。</p></details>
       <details><summary>最初に開くとき「Windows によって PC が保護されました」と出ます。</summary><p>新しいアプリを開くときに Windows が出す確認です。このページで購入した ZIP から開いたことを確かめて、「詳細情報」→「実行」を押してください。</p></details>
+      <details id="sac"><summary>「スマート アプリ コントロール」がオンかどうかは、どこで分かりますか？</summary><p>Windows 11 の「Windows セキュリティ」を開き、「アプリとブラウザー コントロール」→「スマート アプリ コントロールの設定」で確かめられます。「オン」の PC では、発行元の署名がないアプリが止められるため、Drop Disc も開けないことがあります。Windows 10 には、この機能はありません。</p></details>
       <details><summary>自分のドライブで焼けるか、どこで分かりますか？</summary><p>ドライブの型番や説明に「BD-R 書き込み対応」とあれば、ブルーレイを焼けます。「BD-ROM」や「DVD スーパーマルチ」と書かれたドライブでは、ブルーレイは焼けません。</p></details>
-      <details><summary>何時間の動画まで入りますか？</summary><p>長い動画は、ディスクに収まるように画質を自動で調整します。きれいに残せる長さを超えると「動画が長すぎます」と出るので、容量の大きいディスクを選ぶか、動画を分けてください。</p></details>
+      <details><summary>何時間の動画まで入りますか？</summary><p>いちばん高い画質のまま入るのは、ブルーレイ 25GB と DVD 4.7GB で約 70 分です（<a href="#disc">ディスクごとの表</a>）。それより長い動画は、収まるように画質を自動で下げます。入れられる長さの上限は、DVD 4.7GB で約 3 時間、ブルーレイ 25GB で約 9 時間です。</p></details>
       <details><summary>仕事の納品に使えますか？</summary><p>使えます。作ったディスクの販売・納品に、追加の料金やクレジット表記は要りません。</p></details>
       <details><summary>領収書はもらえますか？</summary><p>決済後、Stripe から購入時のメールアドレスに領収書が届きます。</p></details>
       <details><summary>うまく動かないときは？</summary><p>アプリの「記録をコピー」を押し、<a href="mailto:info@rikoruto.jp">info@rikoruto.jp</a> へのメールに貼り付けてお送りください。動作環境を満たしているのに正常に動かない場合は、ご相談ください。</p></details>
@@ -206,6 +228,9 @@
     $$('.js-now').forEach((e) => (e.textContent = yen(onSale ? C.price.sale : C.price.regular)));
     $$('.js-sale-only').forEach((e) => (e.hidden = !onSale));
     const selling = !!C.onSale;
+    $$('.js-presale').forEach((e) => (e.hidden = selling));
+    $$('.js-news').forEach((e) => (e.href = C.newsUrl));
+    $$('[data-t]').forEach((e) => { const ok = !!(C.tested || {})[e.dataset.t]; e.textContent = ok ? '確認済み' : '確認中'; e.classList.toggle('ok', ok); });
     $$('.js-badge').forEach((e) => (e.textContent = selling ? '発売記念価格 1/18 まで' : '近日発売'));
     $$('.js-later').forEach((e) => (e.textContent = selling ? '1月19日から ¥3,980 になります。' : '発売記念価格です。通常は ¥3,980 になります。'));
     $$('.js-once').forEach((e) => (e.textContent = selling ? '（1月19日から ¥3,980）' : '（発売記念価格）'));
@@ -226,6 +251,11 @@
   }
   render();
   setInterval(render, 30000);
+
+  // 「確かめ方」から来たら、その質問を開いて見せる
+  const openFaq = () => { const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } };
+  addEventListener('hashchange', openFaq);
+  openFaq();
 
   // 画面の配色の見比べ
   document.getElementById('mode').addEventListener('click', (e) => {
