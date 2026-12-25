@@ -53,7 +53,6 @@
         </div>
       </div>
       <p class="later js-sale-only"><span class="js-later">発売記念価格です。通常は ¥3,980 になります。</span></p>
-      <p class="news js-presale" hidden>発売は <a class="js-news" target="_blank" rel="noopener">X（@morisuku_kazi）</a>でお知らせします。</p>
     </div>
     <figure class="shot">
       <img id="shotDark" src="assets/app-dark.webp" width="904" height="811" alt="Drop Disc の画面（ナイトモード）。動画を入れて、焼く準備ができたところ">
@@ -165,7 +164,6 @@
         <li>仕事で納品するディスクにも使えます</li>
       </ul>
       <div><a class="btn btn-primary btn-lg js-buy" href="#">購入する</a></div>
-      <p class="news js-presale" hidden>発売は <a class="js-news" target="_blank" rel="noopener">X（@morisuku_kazi）</a>でお知らせします。</p>
       <p class="fine">決済は Stripe の画面で行います。支払いが終わるとすぐに、ダウンロードのご案内を表示します（同じ内容をメールでもお送りします）。デジタル商品のため、購入後の返品・返金はお受けしていません。<a href="#spec">動作環境</a>をお確かめのうえご購入ください。</p>
     </div>
   </div>
@@ -229,7 +227,6 @@
     $$('.js-sale-only').forEach((e) => (e.hidden = !onSale));
     const selling = !!C.onSale;
     $$('.js-presale').forEach((e) => (e.hidden = selling));
-    $$('.js-news').forEach((e) => (e.href = C.newsUrl));
     $$('[data-t]').forEach((e) => { const ok = !!(C.tested || {})[e.dataset.t]; e.textContent = ok ? '確認済み' : '確認中'; e.classList.toggle('ok', ok); });
     $$('.js-badge').forEach((e) => (e.textContent = selling ? '発売記念価格 1/18 まで' : '近日発売'));
     $$('.js-later').forEach((e) => (e.textContent = selling ? '1月19日から ¥3,980 になります。' : '発売記念価格です。通常は ¥3,980 になります。'));

@@ -27,9 +27,6 @@ window.LP_CONFIG = {
 
   contactEmail: "info@rikoruto.jp",
 
-  // 発売前だけ出る「発売のお知らせは X で」の行き先
-  newsUrl: "https://x.com/morisuku_kazi",
-
   // そのディスクに実際に焼いて、家庭用プレーヤーで再生できたら true にする（表が「確認済み」に変わる）
   tested: { bd25: false, bd50: false, dvd5: false, dvd9: false },
 };
