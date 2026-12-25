@@ -17,6 +17,7 @@
   --font-en: "Poppins", "Zen Kaku Gothic New", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }  /* 期間が終わった札などを、.badge などの display 指定に負けずに隠す */
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.8; -webkit-font-smoothing: antialiased; }
 img, video { max-width: 100%; display: block; }
