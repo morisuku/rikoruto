@@ -231,6 +231,9 @@ window.LP_EN = {
     "日本語": 'Japanese<br><span class="note">The effect controls are currently in Japanese. An English version is in preparation.</span>',
 
     // ---- よくある質問 ----
+    "CosMake では何ができますか？": "What does CosMake do?",
+    "動画に映った人の顔と肌を、動画のまま整えられます。輪郭を細くして小顔に見せる CosMake Face と、肌をなめらかにする CosMake Skin の 2 つのエフェクトがあり、どちらも Premiere と DaVinci Resolve で使えるプラグインです。買い切りで、期限のない無料の体験版もあります。":
+      "It refines faces and skin right in your video. CosMake Face slims the face line, and CosMake Skin smooths the skin. Both are plug-in effects that work in Premiere and DaVinci Resolve. It is a one-time purchase, and there is a free trial with no time limit.",
     "Premiere 用と DaVinci Resolve 用は別々に買うのですか？": "Do I need to buy separate versions for Premiere and DaVinci Resolve?",
     "いいえ。どのプランも 1 回の購入で両方のソフトに使えます。インストーラーを 1 回実行すると、両方にエフェクトが入ります。":
       "No. Every plan works in both apps with a single purchase. Running the installer once adds the effects to both.",

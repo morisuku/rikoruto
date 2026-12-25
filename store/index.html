@@ -22,9 +22,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/css/styles.css?v=20261224" />
+<link rel="stylesheet" href="/css/styles.css?v=20261226" />
 <link rel="stylesheet" href="/store/store.css?v=20261224" />
+<!-- products-ld:start（_tools/build.mjs が products.js から書き出す） -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","name":"リコルト ストア","itemListElement":[{"@type":"ListItem","position":1,"url":"https://rikoruto.jp/cosmake/","name":"CosMake"},{"@type":"ListItem","position":2,"url":"https://rikoruto.jp/editcraft-kit/","name":"Editcraft Kit"},{"@type":"ListItem","position":3,"url":"https://rikoruto.jp/y2k-icons/","name":"Y2K クローム 3D アイコン 132"}]}
+</script>
+<!-- products-ld:end -->
 <script src="/store/products.js"></script>
+<script src="/store/cards.js"></script>
 </head>
 <body>
 
@@ -78,7 +84,77 @@
 <section class="section" id="products">
   <div class="wrap">
     <div class="store-filter" id="storeFilter" role="group" aria-label="カテゴリで絞り込む"></div>
-    <div class="product-grid" id="productGrid"></div>
+    <div class="product-grid" id="productGrid">
+    <!-- products:start（_tools/build.mjs が products.js から書き出す。ここは手で直さない） -->
+    <a class="product" href="/cosmake/">
+      <div class="product-thumb"><span class="product-cat">Plugin</span><img src="/store/assets/cosmake-before-after.jpg" alt="CosMake" loading="lazy" style="object-position:50% 50%" /></div>
+      <div class="product-body">
+        <span class="product-kana">動画の小顔・肌補正エフェクト</span>
+        <h3>CosMake</h3>
+        <p class="desc">人を撮った動画の顔と肌を、動画のまま整えるエフェクト。輪郭を細くする Face と、肌をなめらかにする Skin。1 回の購入で Premiere Pro と DaVinci Resolve の両方に使えます。</p>
+        <ul class="product-apps"><li>Premiere Pro</li><li>DaVinci Resolve</li><li class="os">Windows / Mac</li></ul>
+        <div class="product-foot">
+          <div class="product-badges"><span>無料体験版あり</span></div>
+          <div class="product-price"><span class="p">¥9,800</span><span class="from">〜</span><span class="go">詳しく見る →</span></div>
+          <p class="product-note">Face・Skin セット ¥14,800（税込・買い切り）</p>
+        </div>
+      </div>
+    </a>
+    <a class="product" href="/editcraft-kit/">
+      <div class="product-thumb"><span class="product-cat">Plugin</span><div class="thumb-art thumb-kit"><img src="/editcraft-kit/assets/kit-plugin@2x.png" alt="" /><span class="t">Editcraft Kit</span><span class="s">7 tools · 1 panel</span></div></div>
+      <div class="product-body">
+        <span class="product-kana">Premiere Pro 編集ツールキット</span>
+        <h3>Editcraft Kit</h3>
+        <p class="desc">無音カット（複数人の会話にも対応）、トランジション配置、モーション＋SE、イージング、mogrt 管理、ズーム演出、修正メモ。編集を速くする 7 つのツールを 1 つのパネルにまとめました。</p>
+        <ul class="product-apps"><li>Premiere Pro</li><li class="os">Windows / Mac</li></ul>
+        <div class="product-foot">
+          <div class="product-badges"><span>無料プリセット配布中</span></div>
+          <div class="product-price"><span class="p">¥7,980</span><span class="go">詳しく見る →</span></div>
+          <p class="product-note">税込・買い切り</p>
+        </div>
+      </div>
+    </a>
+    <a class="product" href="/y2k-icons/">
+      <div class="product-thumb"><span class="product-cat">Material</span><img src="/store/assets/y2k-icons.jpg" alt="Y2K クローム 3D アイコン 132" loading="lazy" style="object-position:50% 50%" /></div>
+      <div class="product-body">
+        <span class="product-kana">動く 3D アイコン素材（透過・ループ）</span>
+        <h3>Y2K クローム 3D アイコン 132</h3>
+        <p class="desc">背景が透ける、動く 3D クロームアイコン 132 個。サムネイル・ショート・解説動画に置くだけ。透過 ProRes 4444（1080×1080）と透過 PNG 付き。</p>
+        <ul class="product-apps"><li>Premiere Pro</li><li>After Effects</li><li>DaVinci Resolve</li><li class="os">Windows / Mac</li></ul>
+        <div class="product-foot">
+          <div class="product-badges"><span>無料お試し 5 個</span></div>
+          <div class="product-price"><span class="p">¥2,980</span><s class="was">¥3,980</s><span class="go">詳しく見る →</span></div>
+          <p class="product-note">発売記念価格（1/18 まで）・税込・買い切り</p>
+        </div>
+      </div>
+    </a>
+    <a class="product" href="https://note.com/morisuku" target="_blank" rel="noopener">
+      <div class="product-thumb"><span class="product-cat">Template</span><div class="thumb-art thumb-note"><div class="sheet"><i></i><i></i><i></i><i></i></div></div></div>
+      <div class="product-body">
+        <span class="product-kana">Premiere Pro / After Effects</span>
+        <h3>編集テンプレート</h3>
+        <p class="desc">テロップやモーションなど、Premiere Pro・After Effects 向けの編集テンプレートを note で販売しています。制作の効率化にお使いください。</p>
+        <ul class="product-apps"><li>Premiere Pro</li><li>After Effects</li></ul>
+        <div class="product-foot">
+          <div class="product-price"><span class="p">¥500</span><span class="from">〜</span><span class="go">note で見る ↗</span></div>
+          <p class="product-note">note で販売中（価格は各記事に記載）</p>
+        </div>
+      </div>
+    </a>
+    <div class="product is-soon">
+      <div class="product-thumb"><span class="product-cat">Project file</span><div class="thumb-art thumb-soon"><span class="t">Coming soon</span></div></div>
+      <div class="product-body">
+        <span class="product-kana">準備中</span>
+        <h3>素材・プロジェクトファイル</h3>
+        <p class="desc">リコルトの制作で使っている素材や、編集の組み方がそのまま見られるプロジェクトファイルを、順次こちらで販売していく予定です。</p>
+        <div class="product-foot">
+          <div class="product-price"><span class="p jp">近日公開</span></div>
+          <p class="product-note"></p>
+        </div>
+      </div>
+    </div>
+<!-- products:end -->
+    </div>
   </div>
 </section>
 
@@ -208,54 +284,9 @@
     }
   });
 
-  // ---------- Store ----------
-  const CATS = [
-    { key: 'all', label: 'すべて', en: 'All' },
-    { key: 'plugin', label: 'プラグイン', en: 'Plugin' },
-    { key: 'app', label: 'アプリ', en: 'App' },
-    { key: 'template', label: 'テンプレート', en: 'Template' },
-    { key: 'material', label: '素材', en: 'Material' },
-    { key: 'project', label: 'プロジェクトファイル', en: 'Project file' },
-  ];
+  // ---------- Store（カードの組み立ては cards.js）----------
   const items = window.STORE_PRODUCTS || [];
-  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const catOf = (k) => CATS.find((c) => c.key === k) || { label: k, en: k };
-
-  const thumbHtml = (p) => {
-    const t = p.thumb || {};
-    if (t.img) return `<img src="${esc(t.img)}" alt="${esc(p.name)}" loading="lazy" style="object-position:${esc(t.pos || '50% 50%')}" />`;
-    if (t.style === 'kit') return `<div class="thumb-art thumb-kit"><img src="/editcraft-kit/assets/kit-plugin@2x.png" alt="" /><span class="t">Editcraft Kit</span><span class="s">7 tools · 1 panel</span></div>`;
-    if (t.style === 'note') return `<div class="thumb-art thumb-note"><div class="sheet"><i></i><i></i><i></i><i></i></div></div>`;
-    return `<div class="thumb-art thumb-soon"><span class="t">Coming soon</span></div>`;
-  };
-
-  const cardHtml = (p) => {
-    const soon = p.status === 'soon' || !p.url;
-    const tag = soon ? 'div' : 'a';
-    const attrs = soon ? '' : ` href="${esc(p.url)}"${p.external ? ' target="_blank" rel="noopener"' : ''}`;
-    const apps = (p.apps || []).map((a) => `<li>${esc(a)}</li>`).join('') + (p.os ? `<li class="os">${esc(p.os)}</li>` : '');
-    const badges = (p.badges || []).map((b) => `<span>${esc(b)}</span>`).join('');
-    const regular = p.price || {};
-    const onSale = regular.sale && Date.now() < Date.parse(regular.sale.until); // 期間を過ぎたら自動で通常価格に戻る
-    const price = onSale ? { ...regular, ...regular.sale } : regular;
-    const isYen = /^¥/.test(price.text || '');
-    const go = soon ? '' : `<span class="go">${p.external ? 'note で見る ↗' : '詳しく見る →'}</span>`;
-    return `<${tag} class="product${soon ? ' is-soon' : ''}"${attrs}>
-      <div class="product-thumb"><span class="product-cat">${esc(catOf(p.category).en)}</span>${thumbHtml(p)}</div>
-      <div class="product-body">
-        <span class="product-kana">${esc(p.kana)}</span>
-        <h3>${esc(p.name)}</h3>
-        <p class="desc">${esc(p.desc)}</p>
-        ${apps ? `<ul class="product-apps">${apps}</ul>` : ''}
-        <div class="product-foot">
-          ${badges ? `<div class="product-badges">${badges}</div>` : ''}
-          <div class="product-price"><span class="p${isYen ? '' : ' jp'}">${esc(price.text)}</span>${price.from ? '<span class="from">〜</span>' : ''}${onSale ? `<s class="was">${esc(regular.text)}</s>` : ''}${go}</div>
-          <p class="product-note">${esc(price.note)}</p>${/* 空でも置く（金額の線の高さをカードどうしで揃えるため） */ ''}
-        </div>
-      </div>
-    </${tag}>`;
-  };
-
+  const { CATS, catOf, cardHtml } = window.StoreCards;
   const grid = document.getElementById('productGrid');
   const filter = document.getElementById('storeFilter');
   const render = (key) => {
@@ -278,18 +309,6 @@
   });
   const start = location.hash.slice(1);
   render(CATS.some((c) => c.key === start) ? start : 'all');
-
-  // 検索エンジン向けの商品リスト（販売中・自社ページのものだけ）
-  const ld = {
-    '@context': 'https://schema.org', '@type': 'ItemList', name: 'リコルト ストア',
-    itemListElement: items.filter((p) => p.status !== 'soon' && !p.external).map((p, i) => ({
-      '@type': 'ListItem', position: i + 1, url: new URL(p.url, 'https://rikoruto.jp').href, name: p.name,
-    })),
-  };
-  const s = document.createElement('script');
-  s.type = 'application/ld+json';
-  s.textContent = JSON.stringify(ld);
-  document.head.appendChild(s);
 </script>
 
 </body>

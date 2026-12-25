@@ -33,6 +33,14 @@
 .faq-list details { border-bottom: 1px solid var(--line-2); padding: 22px 0; }
 .faq-list summary { cursor: pointer; font-weight: 700; color: var(--ink); padding-right: 12px; }
 .faq-list p { margin: 16px 0 0; font-size: 15px; }
+.facts { max-width: 860px; margin: clamp(48px, 6vw, 72px) auto 0; }
+.facts h3 { margin: 0 0 20px; font-size: 18px; font-weight: 700; color: var(--ink); letter-spacing: 0.06em; }
+.facts dl { margin: 0; border-top: 1px solid var(--line-2); }
+.facts dl > div { display: grid; grid-template-columns: 9em 1fr; gap: 24px; padding: 15px 0; border-bottom: 1px solid var(--line-2); font-size: 14.5px; }
+.facts dt { font-weight: 700; color: var(--ink); }
+.facts dd { margin: 0; }
+.facts dd a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 560px) { .facts dl > div { grid-template-columns: 1fr; gap: 2px; } }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
 
