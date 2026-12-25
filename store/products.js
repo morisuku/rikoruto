@@ -44,6 +44,9 @@ window.STORE_PRODUCTS = [
     url: "/editcraft-kit/",
     thumb: { style: "kit" },
   },
+  // Drop Disc は保留中のため、一覧に出していない（2026-12-25〜）。戻すときは、下の /* と */ の行と、
+  // store/index.html の下のほうにある「特定商取引法に基づく表記」のリンクのコメントを外す
+  /*
   {
     id: "drop-disc",
     category: "app",
@@ -58,6 +61,7 @@ window.STORE_PRODUCTS = [
     url: "/drop-disc/",
     thumb: { img: "/store/assets/drop-disc.jpg", pos: "50% 50%" },
   },
+  */
   {
     id: "y2k-icons",
     category: "material",
